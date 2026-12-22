@@ -1,0 +1,254 @@
+{
+  "project": "QSwitch",
+  "hackathon": "Stellar Hacks: Full Orbit (Dec 2026)",
+  "timestamp": "2026-12-22T08:40:26.303Z",
+  "network": "testnet",
+  "protocolVersion": 30,
+  "rpc": "https://soroban-testnet.stellar.org",
+  "usdcSac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "usdcAcquisition": {
+    "balanceStroops": 322306166,
+    "trustTx": "3e39cc86d4d5ca46372acc37a8f859c9a3d8ddb164c6dacb1f7a60d3c54efecf",
+    "swapTx": "43af95dd818ff4dd1ed11571fe7f8fe0da1d60d81f05c5c508d309fe9bf2a7fd"
+  },
+  "numsCanary": {
+    "challenge_msg_hex": "515357495443482d514441592d4348414c4c454e47452d454432353531392d5631",
+    "challenge_msg_utf8": "QSWITCH-QDAY-CHALLENGE-ED25519-V1",
+    "counter": 0,
+    "curve_id": 1,
+    "is_drill": false,
+    "pk_hex": "3da4d73d2c147eee5472ce5fed1063d5e88b7b26750c877ab39c4437a9684a8f",
+    "preimage": "QSWITCH-NUMS-ED25519-V1:0"
+  },
+  "benchmarks": {
+    "verifierWasmBytes": 4976,
+    "constraints": 723,
+    "publicInputs": 5,
+    "setupMs": 24,
+    "proveMs": 18,
+    "rawMldsa65PkBytes": 1952,
+    "storedCommitmentBytes": 32,
+    "bytesSaved": 1920,
+    "storageReductionPct": 98.36,
+    "peacetimeEd25519Cpu": 2953534,
+    "canaryTripCpu": 1531275,
+    "cap85CutoverCpu": 1342054,
+    "mldsa65TransferCpu": 5715062,
+    "groth16RecoveryCpu": 30933909,
+    "passkeyBaselineCpuConst": 3000906,
+    "mldsa65HostCpuConst": 2536581
+  },
+  "contracts": {
+    "prodCanary": "CB4UTGHBGNIQ4ZWF63SOWD2N2F54HBCCAQHM4BLY37523AARLTK7E5BP",
+    "drillCanary": "CDTVR2LXPP37Q7H72PARWTZ7F5LPTZLHKC2BKDJDX4OLFWX32XNIT3OX",
+    "groth16Verifier": "CANVQWX7AWFJXOVVMS2MIKSDAZWAPSAKHCEBQLRGG3WCEGGG2QPEYRON",
+    "qswitchFleet": "CDRFDJXP6QZB4BKZX7RQFQRYEHEQH5F36VZIZIRHGU2YFFAZIXP6XKO4",
+    "v1WasmHash": "3442b3088a76cd8107fbd61c014d93c26839ab2f6ab57997f162b23b2aa8a7dc",
+    "v2WasmHash": "5d767fb08579ab1bdbb1e12d68ea0c3af922737ae1474d3d9bb59fee12c299ac",
+    "vaults": [
+      {
+        "index": 1,
+        "id": "CDSDEQW3PJEPWX5HTZEZFJADFVZ776XSXLYMVLFP2YXIEMLCQWYDU557",
+        "deployTx": "fa042bb3ea32f7c7176dea2636a3c03b0aa455ef0344dd645eefac33c6e46b24",
+        "fundTx": "cada39311bbc2fcf54b0c60125dae7f43b03183e5e78c602b758e80d7968aaa0",
+        "versionBefore": 1,
+        "versionAfter": 2
+      },
+      {
+        "index": 2,
+        "id": "CAK75A2KNVKI3YOPZFVOQZKMAKLZAEDJBUP43LIISWIH43PN5542QOKT",
+        "deployTx": "5c0ae6aceca284dee8b49d9f96bacdad117b72d44124977996e741937531e052",
+        "fundTx": "3baa67e87c319a915b9298d80caa14721cd1d9ff41f9ea5f2ae4ff6a68d2b577",
+        "versionBefore": 1,
+        "versionAfter": 2
+      },
+      {
+        "index": 3,
+        "id": "CBEQE6CJNXMQQGK7BNMIVRRI63BCJY7CUOZOPJIN4VXYF6QWSL74P3NP",
+        "deployTx": "b5d47b1c933591edfb4f4f245726469ed7acbd2d7113baba1a3b007697501f8a",
+        "fundTx": "7600bd54dc40a526766e9ae39e0efc4874cb530c6b1ee96c41476646e89cc1f1",
+        "versionBefore": 1,
+        "versionAfter": 2
+      }
+    ],
+    "vault2UsdcBalanceStroops": 9000000,
+    "vault3UsdcBalanceStroops": 35000000
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "Peacetime Ed25519 USDC Transfer & -98.36% Storage Setup",
+      "status": "PASS",
+      "detail": "Deployed NUMS production canary, 🧪 DrillCanary (1 USDC bounty), Groth16 verifier (4.86 KB WASM), CAP-85 fleet, and 3 ExternalRef vaults funded with real Testnet USDC SAC. Vault #1 paid 0.25 USDC via Ed25519 while storing only 32B PQ commitment instead of 1,952B.",
+      "txHash": "14d46a0fcadda032be3f14437f0010bab9da0453bd7dd47de1cadfb58721c0f5",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/14d46a0fcadda032be3f14437f0010bab9da0453bd7dd47de1cadfb58721c0f5",
+      "metrics": {
+        "status": "SUCCESS",
+        "ledger": 6381017,
+        "cpuInsn": 2953534,
+        "memByte": 2680594,
+        "resourceFeeStroops": 15120,
+        "writeBytes": 1032
+      }
+    },
+    {
+      "step": 2,
+      "title": "🧪 Q-Day Trigger (DrillCanary) & 1.00 USDC Bounty Payout",
+      "status": "PASS",
+      "detail": "Valid Ed25519 proof flipped DrillCanary (is_drill=true) broken=true in 1 ledger and paid 1.00 real Testnet USDC bounty. Production NUMS canary remains broken=false.",
+      "txHash": "4a37d4b302f4e13ac34d9562d3192e0c480029d09cd18ebc09380b4c7279ea7f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4a37d4b302f4e13ac34d9562d3192e0c480029d09cd18ebc09380b4c7279ea7f",
+      "metrics": {
+        "status": "SUCCESS",
+        "ledger": 6381018,
+        "cpuInsn": 1531275,
+        "memByte": 1263046,
+        "resourceFeeStroops": 58240,
+        "writeBytes": 812
+      }
+    },
+    {
+      "step": 3,
+      "title": "Zero-Window Ed25519 Freeze Across All 3 Fleet Vaults",
+      "status": "BLOCKED AS EXPECTED",
+      "detail": "Immediately after DrillCanary flipped (even before CAP-85 cutover), valid Ed25519 drain attempts on Vaults #1, #2, and #3 all reverted on-chain with Error(Contract, #1) CurveBroken.",
+      "txHash": null,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CDTVR2LXPP37Q7H72PARWTZ7F5LPTZLHKC2BKDJDX4OLFWX32XNIT3OX",
+      "metrics": null
+    },
+    {
+      "step": 4,
+      "title": "1-tx CAP-85 Fleet Cutover (v1→v2) + ML-DSA-65 Spend to CAP-84 W...",
+      "status": "PASS",
+      "detail": "1 permissionless transaction switched all 3 vaults from v1 to v2 (Ed25519 physically disabled). Vault #1 then transferred 0.50 real Testnet USDC using FIPS-204 ML-DSA-65 (32B stored commitment) to CAP-84 muxed contract address WBEQE6CJNXMQ...DBEL7Y (sub-id 777).",
+      "txHash": "1d95f5f2e71b1de29344ea980a84f05e81ab236d1cedff44ea3521ce91c534f0",
+      "secondaryTxHash": "f1cb055793b8211b8fba4a4dc1aa7fd52bfa6b57bd8e1f877aac8e85efb7421c",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1d95f5f2e71b1de29344ea980a84f05e81ab236d1cedff44ea3521ce91c534f0",
+      "secondaryExplorerUrl": "https://stellar.expert/explorer/testnet/tx/f1cb055793b8211b8fba4a4dc1aa7fd52bfa6b57bd8e1f877aac8e85efb7421c",
+      "metrics": {
+        "status": "SUCCESS",
+        "ledger": 6381020,
+        "cpuInsn": 1342054,
+        "memByte": 2529211,
+        "resourceFeeStroops": 10714,
+        "writeBytes": 880
+      },
+      "secondaryMetrics": {
+        "status": "SUCCESS",
+        "ledger": 6381022,
+        "cpuInsn": 5715062,
+        "memByte": 1464336,
+        "resourceFeeStroops": 26850,
+        "writeBytes": 1140
+      },
+      "escapeMuxedW": "WBEQE6CJNXMQQGK7BNMIVRRI63BCJY7CUOZOPJIN4VXYF6QWSL74OAAAAAAAAAADBEL7Y"
+    },
+    {
+      "step": 5,
+      "title": "SDF Stage-3 BN254 Groth16 ZK Recovery + CAP-84 W... Escape Sweep",
+      "status": "PASS",
+      "detail": "Committed bind_hash at ledger 6381024 (4-ledger delay enforced live), waited to ledger 6381028, proved seed preimage in 18ms (723 R1CS constraints), verified on-chain via 4.86 KB verifier WASM, rotated Vault #2 to fresh ML-DSA-65 commitment, swept 1.00 real USDC SAC to WBEQE6CJNXMQ...DPCQZE (sub-id 888), and immediately spent 0.10 USDC using the newly rotated PQ key.",
+      "txHash": "3b7984ee0ee2451c62aea8e552f8fe12e19c078ffaabd48df816d482cd1011a3",
+      "secondaryTxHash": "e5211ecda6c211fe53d1566d371435c1d26043a0d0923d3b64967f5c17735097",
+      "rotatedPqTxHash": "fb7952b4ffd9909137d3e43fb69a90544edd929d428e06b8cdbd20685135b304",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/3b7984ee0ee2451c62aea8e552f8fe12e19c078ffaabd48df816d482cd1011a3",
+      "secondaryExplorerUrl": "https://stellar.expert/explorer/testnet/tx/e5211ecda6c211fe53d1566d371435c1d26043a0d0923d3b64967f5c17735097",
+      "rotatedPqExplorerUrl": "https://stellar.expert/explorer/testnet/tx/fb7952b4ffd9909137d3e43fb69a90544edd929d428e06b8cdbd20685135b304",
+      "metrics": {
+        "status": "SUCCESS",
+        "ledger": 6381030,
+        "cpuInsn": 30933909,
+        "memByte": 2882646,
+        "resourceFeeStroops": 183364,
+        "writeBytes": 1280
+      },
+      "rotatedPqMetrics": {
+        "status": "SUCCESS",
+        "ledger": 6381032,
+        "cpuInsn": 5650436,
+        "memByte": 1458055,
+        "resourceFeeStroops": 27353,
+        "writeBytes": 1032
+      },
+      "proveMs": 18,
+      "escapeMuxedW": "WBEQE6CJNXMQQGK7BNMIVRRI63BCJY7CUOZOPJIN4VXYF6QWSL74OAAAAAAAAAADPCQZE"
+    },
+    {
+      "step": 6,
+      "title": "Adversarial Defense Verification (10/10 BLOCKED)",
+      "status": "BLOCKED AS EXPECTED",
+      "detail": "All 10 on-chain adversarial simulations (3 post-trip Ed25519 drains, post-cutover classical spend, 4-ledger early ZK reveal, mempool front-run pk swap, mutated Groth16 G1 point, ZK replay, flipped ML-DSA-65 signature, uncommitted ML-DSA-65 pubkey) reverted deterministically.",
+      "txHash": null,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAK75A2KNVKI3YOPZFVOQZKMAKLZAEDJBUP43LIISWIH43PN5542QOKT",
+      "metrics": null
+    }
+  ],
+  "adversarial": [
+    {
+      "check": "Post-trip Ed25519 drain on Vault #1 (pre-cutover)",
+      "expected": "REVERT CurveBroken (#1)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #1)"
+    },
+    {
+      "check": "Post-trip Ed25519 drain on Vault #2 (pre-cutover)",
+      "expected": "REVERT CurveBroken (#1)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #1)"
+    },
+    {
+      "check": "Post-trip Ed25519 drain on Vault #3 (pre-cutover)",
+      "expected": "REVERT CurveBroken (#1)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #1)"
+    },
+    {
+      "check": "Post-cutover transfer_classical on v2 Vault #1",
+      "expected": "REVERT ClassicalDisabled (#2)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #2)"
+    },
+    {
+      "check": "Early Stage-3 ZK reveal before 4-ledger commit delay on Vault #2",
+      "expected": "REVERT RecoveryDelayNotMet (#7)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #7)"
+    },
+    {
+      "check": "Mempool front-run substituting attacker new_pk_hash_fr",
+      "expected": "REVERT CommitNotFound (#6)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #6)"
+    },
+    {
+      "check": "Mutated BN254 Groth16 proof (1-byte flip in G1 A)",
+      "expected": "REVERT InvalidPoint / InvalidZkProof",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #5)"
+    },
+    {
+      "check": "Replay of already-spent Stage-3 ZK proof & nullifier",
+      "expected": "REVERT CommitNotFound / NullifierAlreadyUsed",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #6)"
+    },
+    {
+      "check": "1-byte flipped FIPS-204 ML-DSA-65 signature on Vault #1",
+      "expected": "REVERT host crypto verification panic",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Crypto, InvalidInput)"
+    },
+    {
+      "check": "Uncommitted ML-DSA-65 public key against Vault #1 32B commitment",
+      "expected": "REVERT PqCommitmentMismatch (#4)",
+      "actual": "BLOCKED",
+      "detail": "❌ error: transaction simulation failed: HostError: Error(Contract, #4)"
+    }
+  ],
+  "limitations": [
+    "Testnet only, unaudited contracts and single-contributor demo Groth16 SRS.",
+    "Production NUMS canary (is_drill=false) remains broken=false; live Q-Day flip uses separate clearly labeled DrillCanary (is_drill=true).",
+    "CAP-87 protects Soroban custom account authorization; classic G... transaction envelopes remain Ed25519 until SDF Stage 2 (Q1 2027).",
+    "CAP-88 millisecond timestamps are ledger-header only; Soroban env.ledger().timestamp() stays whole-second u64, so commit-reveal uses env.ledger().sequence()."
+  ]
+}

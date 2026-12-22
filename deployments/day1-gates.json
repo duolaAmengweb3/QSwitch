@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-22T08:19:53.231Z",
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "sourceAddress": "GBUBVMJWH5T4CI5KHTA3DHUG6CWZAFTGTSNUFR3GT46YCPH6KSLY7WTA",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "verifierWasmBytes": 4976,
+      "setupMs": 14,
+      "proveMs": 17,
+      "icLen": 6,
+      "verifierContractId": "CD424DV6D5URN4RT36NTWXUUHKN3NAN7CS55VQPA67JBFVFFLSCJ4UAO",
+      "deployTxHash": "10772ef3282d0319c11d5d6238aedd6bbb13f7e73166397bb191f05ab3d5f478",
+      "verifyTxHash": "1d6060a91c9cd1d3fc4a18ce97df105815263e12c6734f23c2870f23557f8b8a",
+      "verifyResult": "true",
+      "costLog": [],
+      "negativeResult": "false",
+      "txInfo": {
+        "status": "SUCCESS",
+        "ledger": 6380791
+      }
+    },
+    "B": {
+      "status": "PASS",
+      "pkLenBytes": 1952,
+      "sigLenBytes": 3309,
+      "storedCommitmentBytes": 32,
+      "bytesSavedVsRawPk": 1920,
+      "reductionPct": 98.36,
+      "commitmentMatch": true,
+      "pqCommitmentHex": "2cd4b360bd5eb4862a9e9214e8663fbcc39526a950e85a09fbbc4fc924772979",
+      "negativeBadSigRejected": true,
+      "liveVerifyTxHash": "e18780f38648d1c480a9d3898a8ad44aeed2cb189d5bd9826cad8f20076c72aa",
+      "costLog": [
+        "📅 CBAP5D2KEHX6GKALBSMKOJG4RUZGBQQWODHYZJUP64NSQLTWE7ZLTCKN - Success - Event: FleetCutover (fleet_cutover), ledger: 6380801, v2_wasm: \"5d767fb08579ab1bdbb1e12d68ea0c3af922737ae1474d3d9bb59fee12c299ac\", vault_count: 3, trigger_pq_admin: true"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "fallbackMode": false,
+      "canaryContractId": "CACQ62KYYBZYMMKGVGWQ7YCDHXJMKQ7764PZYCXTB46WEI2UFPJW3XOT",
+      "fleetContractId": "CBAP5D2KEHX6GKALBSMKOJG4RUZGBQQWODHYZJUP64NSQLTWE7ZLTCKN",
+      "v1WasmHash": "b6ded926d4dd0e453df5f2a05be861f39585ba050e7a7a6d13535a2e32299f84",
+      "v2WasmHash": "5d767fb08579ab1bdbb1e12d68ea0c3af922737ae1474d3d9bb59fee12c299ac",
+      "cutoverTxHash": "e18780f38648d1c480a9d3898a8ad44aeed2cb189d5bd9826cad8f20076c72aa",
+      "vaults": [
+        {
+          "index": 1,
+          "id": "CABYWM2GZ6WXPXA5HFPO2SY4N2UP3D5RFFIDMKD2CVROOVX47QBUIKWW",
+          "deployTx": "7a3cdddc1ff823fc7323e9e2110bf8ca7fdee625fb18a2147a4162cd3d88b420",
+          "versionBefore": 1,
+          "versionAfter": 2
+        },
+        {
+          "index": 2,
+          "id": "CAU6A6ALOKNA3YDQEOGAN4HVZ2MRNMD7UPFOE6YCPVBV2K5GJCZRJLSH",
+          "deployTx": "9a83aa22cb066513bdef2d69220f6afd1fb18aa229341cd644620a8863ccc1df",
+          "versionBefore": 1,
+          "versionAfter": 2
+        },
+        {
+          "index": 3,
+          "id": "CCJMMLCDEDTFOS4L2ERJZSFCWY2ZSY4NZEZZDBGNBYD3AKV26B6XYWHY",
+          "deployTx": "05a2f66fd57e02c58a719fffb92904298a8308ee4e44b293dcc99a213184cbc8",
+          "versionBefore": 1,
+          "versionAfter": 2
+        }
+      ],
+      "postCutoverClassicalBlocked": true
+    }
+  }
+}

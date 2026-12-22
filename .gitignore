@@ -1,0 +1,13 @@
+target/
+.stellar/
+*.secret
+.env
+.env.*
+node_modules/
+dist/
+deployments/zk-*/
+deployments/*-partial.json
+crates/**/test_snapshots/
+PREP.md
+scripts/check_testnet.sh
+.DS_Store

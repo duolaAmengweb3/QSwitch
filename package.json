@@ -1,0 +1,14 @@
+{
+  "name": "qswitch-stellar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "QSwitch: Autonomous Post-Quantum Emergency Switch for Stellar Protocol 30",
+  "scripts": {
+    "build:contracts": "cargo build -p qswitch-zk --release && stellar contract build --package groth16_verifier && stellar contract build --package quantum_canary && stellar contract build --package qswitch_fleet && stellar contract build --package qswitch_vault_v1 && stellar contract build --package qswitch_vault_v2",
+    "test": "npm run build:contracts && cargo test --workspace --release",
+    "gates": "NODE_USE_ENV_PROXY=1 node scripts/day1_gates.mjs",
+    "verify:testnet": "NODE_USE_ENV_PROXY=1 node scripts/verify_testnet.mjs",
+    "build:web": "node scripts/build_web.mjs"
+  }
+}

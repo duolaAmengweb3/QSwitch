@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QSwitch 1.0 — Stellar Protocol 30 Post-Quantum Audit Ledger</title>
+    <meta
+      name="description"
+      content="Zero-wallet read-only audit console verifying QSwitch 1.0 on Stellar Protocol 30 Testnet: Q-Day canary freeze, CAP-85 1-tx fleet cutover, compressed FIPS-204 ML-DSA-65 commitments, and BN254 Groth16 seed recovery."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to audit ledger</a>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">QS</span>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <span class="brand-name">QSwitch</span>
+              <span class="version-chip">v1.0-freeze</span>
+            </div>
+            <p class="brand-sub">Stellar Protocol 30 · Zero-Wallet Testnet Audit Ledger</p>
+          </div>
+        </div>
+
+        <nav class="masthead-actions" aria-label="Primary actions">
+          <span class="network-pill" id="network-badge">
+            <span class="signal-dot" aria-hidden="true"></span>
+            Testnet · P30
+          </span>
+          <button type="button" class="btn btn-primary" id="replay-btn">
+            Stream Audit Replay
+          </button>
+          <button type="button" class="btn btn-ghost" id="probe-btn">
+            Probe Live RPC
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">Cryptographic Cutover Dossier</p>
+          <h1 id="hero-heading">
+            When Q-Day breaks Ed25519, freeze every vault instantly and escape on Groth16.
+          </h1>
+          <p class="hero-lead">
+            QSwitch compresses 1,952-byte FIPS-204 ML-DSA-65 keys into 32-byte Poseidon2
+            commitments, flips an entire CAP-85 vault fleet from v1 to PQ-only v2 in one
+            permissionless transaction, and recovers funds via a 4.86&nbsp;KB Soroban BN254
+            Groth16 verifier with real Circle Testnet USDC SAC.
+          </p>
+          <div class="hero-meta" id="hero-meta">
+            <span class="meta-item">Zero wallet extension required</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item">Read-only chain transcript</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item" id="proof-timestamp">Awaiting transcript…</span>
+          </div>
+        </div>
+
+        <aside class="state-rail-panel" aria-label="Protocol 30 four-stage state machine">
+          <div class="panel-header-row">
+            <span class="panel-kicker">Protocol 30 Lifecycle</span>
+            <span class="panel-kicker mono" id="stage-indicator">Stage 01 / 04</span>
+          </div>
+          <ol class="state-rail" id="state-rail" role="tablist" aria-label="QSwitch lifecycle stages">
+            <li>
+              <button type="button" class="rail-node is-active" data-stage="1" role="tab" aria-selected="true">
+                <span class="rail-index mono">01</span>
+                <span class="rail-label">Peacetime Ed25519</span>
+                <span class="rail-detail">32B PQ commitment stored · 0.25 USDC SAC paid</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="rail-node" data-stage="2" role="tab" aria-selected="false">
+                <span class="rail-index mono">02</span>
+                <span class="rail-label">DrillCanary Q-Day Trip</span>
+                <span class="rail-detail">is_drill=true flips broken=true · 1.00 USDC bounty</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="rail-node" data-stage="3" role="tab" aria-selected="false">
+                <span class="rail-index mono">03</span>
+                <span class="rail-label">CAP-85 1-Tx Cutover</span>
+                <span class="rail-detail">3 vaults v1→v2 · ML-DSA-65 spend to W… sub-id 777</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="rail-node" data-stage="4" role="tab" aria-selected="false">
+                <span class="rail-index mono">04</span>
+                <span class="rail-label">Stage-3 Groth16 Escape</span>
+                <span class="rail-detail">4-ledger commit-reveal · 1.00 USDC swept to W… 888</span>
+              </button>
+            </li>
+          </ol>
+          <div class="stage-readout" id="stage-readout" role="status" aria-live="polite">
+            Vaults operate normally on Ed25519 while holding only a 32-byte Poseidon2 PQ key commitment (-98.36% vs raw 1,952-byte ML-DSA-65 key).
+          </div>
+        </aside>
+      </section>
+
+      <section class="rpc-strip" id="rpc-strip" aria-label="Live Testnet RPC probe status">
+        <div class="rpc-cell">
+          <span class="rpc-label">Proof Network</span>
+          <strong class="rpc-val mono" id="rpc-network">—</strong>
+        </div>
+        <div class="rpc-cell">
+          <span class="rpc-label">Live RPC Latest Ledger</span>
+          <strong class="rpc-val mono" id="rpc-live-ledger">Click "Probe Live RPC"</strong>
+        </div>
+        <div class="rpc-cell">
+          <span class="rpc-label">USDC Reconciliation</span>
+          <strong class="rpc-val mono" id="rpc-reconcile">—</strong>
+        </div>
+        <div class="rpc-cell rpc-cell-status">
+          <span class="rpc-label">Verification State</span>
+          <span class="status-text mono" id="rpc-status">Loading transcript…</span>
+          <button type="button" class="btn btn-inline" id="rpc-retry-btn" hidden>Retry</button>
+        </div>
+      </section>
+
+      <section class="benchmarks" aria-labelledby="bench-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Measured On-Chain &amp; Prover Telemetry</p>
+            <h2 id="bench-heading">Calibrated Benchmarks</h2>
+          </div>
+          <p class="section-note">
+            Storage reduction compares stored PQ commitment bytes (32&nbsp;B) against raw ML-DSA-65
+            public keys (1,952&nbsp;B), not total transaction fee reduction.
+          </p>
+        </div>
+
+        <div class="bench-grid" id="bench-grid">
+          <div class="bench-card skeleton-card" aria-hidden="true"></div>
+          <div class="bench-card skeleton-card" aria-hidden="true"></div>
+          <div class="bench-card skeleton-card" aria-hidden="true"></div>
+          <div class="bench-card skeleton-card" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="timeline-section" aria-labelledby="timeline-heading">
+        <div class="section-head section-head-wrap">
+          <div>
+            <p class="eyebrow">Live Transaction Transcript</p>
+            <h2 id="timeline-heading">Six-Step Testnet Proof Timeline</h2>
+          </div>
+          <div class="filter-strip" role="tablist" aria-label="Filter proof timeline">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              All Steps
+            </button>
+            <button type="button" class="filter-pill" data-filter="tx" role="tab" aria-selected="false">
+              Chain TXs
+            </button>
+            <button type="button" class="filter-pill" data-filter="blocked" role="tab" aria-selected="false">
+              Blocked Attacks
+            </button>
+          </div>
+        </div>
+
+        <div id="replay-banner" class="replay-banner" hidden aria-live="polite">
+          <span class="replay-status mono" id="replay-status">Streaming step 1 / 6…</span>
+          <button type="button" class="btn btn-inline" id="replay-stop-btn">Stop</button>
+        </div>
+
+        <div id="proof-error" class="state-box state-error" hidden role="alert">
+          <h3 class="state-title">Could not load Testnet proof transcript</h3>
+          <p class="state-desc" id="proof-error-msg"></p>
+          <button type="button" class="btn btn-primary" id="proof-retry-btn">Retry Loading</button>
+        </div>
+
+        <div id="proof-empty" class="state-box state-empty" hidden>
+          <h3 class="state-title">No proof transcript found</h3>
+          <p class="state-desc">
+            Run <code>npm run verify:testnet &amp;&amp; npm run build:web</code> from the repository
+            root to generate live Stellar Testnet evidence in <code>web/data/testnet-proof.json</code>.
+          </p>
+          <button type="button" class="btn btn-ghost" id="empty-retry-btn">Check Again</button>
+        </div>
+
+        <ol class="timeline" id="timeline-list" aria-live="polite">
+          <li class="timeline-skeleton skeleton-card" aria-hidden="true"></li>
+          <li class="timeline-skeleton skeleton-card" aria-hidden="true"></li>
+          <li class="timeline-skeleton skeleton-card" aria-hidden="true"></li>
+        </ol>
+      </section>
+
+      <section class="adversarial-section" aria-labelledby="adv-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Negative-Path Proofs</p>
+            <h2 id="adv-heading">Adversarial Defense Matrix</h2>
+          </div>
+          <p class="section-note mono" id="adv-count">—</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Attack Vector</th>
+                <th scope="col">Expected Revert</th>
+                <th scope="col">Status</th>
+                <th scope="col">Observed On-Chain Detail</th>
+              </tr>
+            </thead>
+            <tbody id="adversarial-tbody">
+              <tr>
+                <td colspan="4" class="table-placeholder">Loading adversarial checks…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="registry-section" aria-labelledby="reg-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Explorer-Linked Contracts</p>
+            <h2 id="reg-heading">Deployed Contract Registry</h2>
+          </div>
+          <p class="section-note">
+            Every address links directly to Stellar Expert (Testnet) with one-click copy.
+          </p>
+        </div>
+        <div class="registry-grid" id="registry-grid">
+          <div class="registry-card skeleton-card" aria-hidden="true"></div>
+          <div class="registry-card skeleton-card" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="limitations-section" aria-labelledby="lim-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Explicit Boundaries</p>
+            <h2 id="lim-heading">Limitations &amp; Threat-Model Scope</h2>
+          </div>
+        </div>
+        <div class="limitations-card">
+          <ul class="limitations-list" id="limitations-list">
+            <li>Loading scope disclosures…</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>QSwitch 1.0 · Stellar Hacks: Full Orbit (Protocol 30 Testnet)</span>
+        <span class="mono">Read-only · No private keys · Zero external CDNs</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
