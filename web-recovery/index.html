@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>QSwitch 2.0 · Track 2 双真机同址恢复控制台</title>
+    <style>
+      :root {
+        --paper: #f6f4ee;
+        --card: #ffffff;
+        --ink: #141619;
+        --muted: #525866;
+        --rule: #d9d4c7;
+        --accent: #b83726;
+        --accent-dark: #942a1c;
+        --ok: #0d6a4e;
+        --ok-bg: #e7f4ef;
+        --warn: #8a5200;
+        --warn-bg: #fbf2de;
+        --err: #a21d1d;
+        --err-bg: #fbe9e9;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+        padding-bottom: 3rem;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--rule);
+        backdrop-filter: blur(8px);
+        padding: 0.7rem 1rem;
+      }
+      .topbar-inner {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .kpi-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.1rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+      }
+      .kpi strong { color: var(--ink); }
+      .kpi a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: #edeae1;
+        color: var(--ink);
+      }
+      .badge.ok { background: var(--ok-bg); color: var(--ok); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn); }
+      .badge.err { background: var(--err-bg); color: var(--err); }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      h1 {
+        font-family: Georgia, "Songti SC", serif;
+        font-size: clamp(1.45rem, 3.8vw, 2rem);
+        margin: 0.25rem 0 0.45rem;
+        line-height: 1.22;
+      }
+      .subtitle { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+      .banner {
+        border-radius: 8px;
+        padding: 0.8rem 0.95rem;
+        font-size: 0.86rem;
+        margin-bottom: 1rem;
+        border: 1px solid #e6cfa0;
+        border-left: 4px solid var(--warn);
+        background: var(--warn-bg);
+        color: #5d3700;
+      }
+      .banner.err {
+        border-color: #ebc2c2;
+        border-left-color: var(--err);
+        background: var(--err-bg);
+        color: var(--err);
+      }
+      .step {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 1rem 1.05rem;
+        margin-bottom: 0.95rem;
+      }
+      .step.done { border-color: #a9d5c5; }
+      .step-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin-bottom: 0.4rem;
+      }
+      .step-title { font-size: 1rem; font-weight: 700; margin: 0; }
+      .step-desc { font-size: 0.86rem; color: var(--muted); margin: 0 0 0.75rem; }
+      .btn {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+        transition: background 0.15s ease;
+      }
+      .btn:hover:not(:disabled) { background: var(--accent-dark); }
+      .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+      .btn.ghost {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--rule);
+      }
+      .btn.ok { background: var(--ok); }
+      .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .row > .btn { flex: 1 1 200px; }
+      pre {
+        margin: 0.7rem 0 0;
+        padding: 0.65rem 0.75rem;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+        max-height: 220px;
+      }
+      .hidden { display: none; }
+      .timeline { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; }
+      .timeline-item { padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+      .timeline-item:first-child { border-top: 0; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="kpi-row">
+          <span class="kpi">钱包 / Wallet: <strong id="hdr-wallet">未部署</strong> <a id="hdr-link" href="#" target="_blank" rel="noopener" class="hidden">↗ Explorer</a></span>
+          <span class="kpi">余额 / Bal: <strong id="hdr-bal">0.00</strong> USDC</span>
+          <span class="kpi">Nonce: <strong id="hdr-nonce">0</strong></span>
+        </div>
+        <div class="row" style="gap:0.4rem; align-items:center;">
+          <span id="hdr-active" class="badge">Active: —</span>
+          <span id="hdr-srv" class="badge warn">初始化中…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="eyebrow">QSwitch 2.0 · Track 2 Real-Device WebAuthn Console</div>
+      <h1>双真机同址丢失恢复控制台（Testnet）</h1>
+      <p class="subtitle">Zero-CDN, hardware-backed ES256 (<code>secp256r1</code>) Passkey assertions verified on Stellar Testnet Protocol 30 via <code>pay_webauthn</code>. No private key ever leaves your phone.</p>
+
+      <div id="sec-banner" class="banner err hidden">
+        <strong>安全上下文提醒 / Secure Context Required:</strong> WebAuthn 需要 <code>https://</code> 或 <code>http://localhost</code>（Android USB 可运行 <code>adb -s RFCWA05NVJN reverse tcp:8787 tcp:8787</code> 后打开 <code>http://localhost:8787</code>）。当前环境不可用硬件 Passkey。
+      </div>
+
+      <div class="banner">
+        <strong>本人验证硬约束 / Owner Verification Rules:</strong> 所有指纹 / 面容 / 锁屏弹窗均由主人在真机上亲手完成（不绕过本人验证、不改手机安全设置、禁用桌面模拟替代）。
+      </div>
+
+      <section id="step-1" class="step">
+        <div class="step-head">
+          <h2 class="step-title">1. 设备 A 注册硬件 Passkey 并建钱包（验证节点 1 / Checkpoint 1）</h2>
+          <span id="st-c1" class="badge">待执行</span>
+        </div>
+        <p class="step-desc">On Device A: creates a platform hardware Passkey (<code>alg:-7</code>, <code>platform</code>, <code>userVerification:required</code>), deploys <code>QSwitchRecoverableWallet</code>, and funds <strong>1.00</strong> real Testnet USDC SAC.</p>
+        <button id="btn-c1" class="btn">设备 A 创建硬件 Passkey 并部署 1.00 USDC 钱包 / Register Device A</button>
+        <pre id="log-c1" class="hidden"></pre>
+      </section>
+
+      <section id="step-2" class="step">
+        <div class="step-head">
+          <h2 class="step-title">2. 设备 A 支付 0.25 USDC（验证节点 2 / Checkpoint 2）</h2>
+          <span id="st-c2" class="badge">待执行</span>
+        </div>
+        <p class="step-desc">Calls <code>pay_challenge</code> → hardware <code>navigator.credentials.get()</code> → ASN.1 DER normalized to low-S 64B → on-chain <code>pay_webauthn</code>. Balance becomes <strong>0.75 USDC</strong>.</p>
+        <button id="btn-c2" class="btn" disabled>设备 A 签名支付 0.25 USDC / Pay 0.25 USDC (Device A)</button>
+        <pre id="log-c2" class="hidden"></pre>
+      </section>
+
+      <section id="step-off" class="step">
+        <div class="step-head">
+          <h2 class="step-title">3. 离线检查点：设备 A 开启飞行模式并开始录屏 / Airplane Mode</h2>
+          <span id="st-off" class="badge">待确认</span>
+        </div>
+        <p class="step-desc">请将<strong>设备 A 开启飞行模式（可拔线）</strong>，并在画面中清晰展示飞行模式图标。以下第 4、5 步全部在<strong>设备 B</strong> 上打开本页完成（<code>/api/state</code> 自动同步同一 <code>C…</code> 地址）。</p>
+        <button id="btn-off" class="btn ghost" disabled>已开启设备 A 飞行模式 / Confirm Device A Offline</button>
+      </section>
+
+      <section id="step-3" class="step">
+        <div class="step-head">
+          <h2 class="step-title">4. 设备 B 注册新 Passkey 并执行同址恢复（验证节点 3 / Checkpoint 3）</h2>
+          <span id="st-c3" class="badge">待执行</span>
+        </div>
+        <p class="step-desc">On Device B: creates a fresh platform Passkey, then backend runs <code>initiate_recovery</code>, verifies 1/3 guardian reverts <code>#9</code>, collects 2nd guardian, waits delay, verifies bad <code>salt_fr</code> reverts <code>#14</code>, proves BN254 Groth16, and executes <code>finalize_recovery</code> (permanently revoking Device A).</p>
+        <button id="btn-c3" class="btn" disabled>设备 B 创建新 Passkey 并恢复原地址 / Register Device B &amp; Recover</button>
+        <pre id="log-c3" class="hidden"></pre>
+      </section>
+
+      <section id="step-4" class="step">
+        <div class="step-head">
+          <h2 class="step-title">5. 设备 B 支付 0.15 USDC（验证节点 4 / Checkpoint 4）</h2>
+          <span id="st-c4" class="badge">待执行</span>
+        </div>
+        <p class="step-desc">Proves the recovered Passkey controls the exact same <code>C…</code> address. Real WebAuthn assertion submits <code>pay_webauthn</code>; balance becomes <strong>0.60 USDC</strong>.</p>
+        <button id="btn-c4" class="btn ok" disabled>设备 B 签名支付 0.15 USDC / Pay 0.15 USDC (Device B)</button>
+        <pre id="log-c4" class="hidden"></pre>
+      </section>
+
+      <section id="step-5" class="step">
+        <div class="step-head">
+          <h2 class="step-title">6. 设备 A 重连测试旧凭证吊销（验证节点 5 / Checkpoint 5）</h2>
+          <span id="st-c5" class="badge">待执行</span>
+        </div>
+        <p class="step-desc">Turn Airplane Mode <strong>OFF</strong> on Device A, then tap below. Hardware assertion is submitted to simulation expecting on-chain <code>Error(Contract, #3)</code> (<code>DeviceKeyRevoked</code>) plus <code>initiate_recovery</code> returning <code>Error(Contract, #13)</code>.</p>
+        <button id="btn-c5" class="btn ghost" disabled>尝试用旧设备付款（应被拒绝）/ Test Old Device Rejection</button>
+        <pre id="log-c5" class="hidden"></pre>
+      </section>
+
+      <section class="step">
+        <div class="step-head">
+          <h2 class="step-title">实时审计记录 / Live Audit Log</h2>
+          <div class="row" style="gap:0.4rem;">
+            <button id="btn-refresh" class="btn ghost" style="width:auto; padding:0.35rem 0.7rem; font-size:0.78rem;">刷新 / Sync</button>
+            <button id="btn-reset" class="btn ghost" style="width:auto; padding:0.35rem 0.7rem; font-size:0.78rem;">重置 / Reset</button>
+          </div>
+        </div>
+        <div id="timeline" class="timeline">尚无链上记录 / No steps recorded yet.</div>
+      </section>
+    </main>
+
+    <script type="module">
+      const P256_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+      const P256_HALF_N = P256_N >> 1n;
+
+      const $ = (id) => document.getElementById(id);
+      let currentState = null;
+
+      function toHex(buf) {
+        return Array.from(buf instanceof Uint8Array ? buf : new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function fromHex(hex) {
+        const clean = hex.trim().toLowerCase();
+        const out = new Uint8Array(clean.length / 2);
+        for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+        return out;
+      }
+
+      function b64urlToBytes(str) {
+        const pad = "=".repeat((4 - (str.length % 4)) % 4);
+        const raw = atob(str.replace(/-/g, "+").replace(/_/g, "/") + pad);
+        const out = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+
+      function bytesToB64url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function storageKey(walletId, role) {
+        return `qswitch_t2_${walletId || "pending"}_${role}`;
+      }
+
+      function saveLocalCred(walletId, role, cred) {
+        try { localStorage.setItem(storageKey(walletId, role), JSON.stringify(cred)); } catch {}
+      }
+
+      function loadLocalCred(walletId, role) {
+        try {
+          const v = localStorage.getItem(storageKey(walletId, role));
+          return v ? JSON.parse(v) : null;
+        } catch { return null; }
+      }
+
+      // Minimal zero-dependency CBOR decoder (handles WebAuthn attestationObject & COSE_Key)
+      function decodeCbor(bytes, start = 0) {
+        let offset = start;
+        const readLen = (ai) => {
+          if (ai < 24) return ai;
+          if (ai === 24) return bytes[offset++];
+          if (ai === 25) { const v = (bytes[offset] << 8) | bytes[offset + 1]; offset += 2; return v; }
+          if (ai === 26) {
+            const v = ((bytes[offset] << 24) >>> 0) + (bytes[offset + 1] << 16) + (bytes[offset + 2] << 8) + bytes[offset + 3];
+            offset += 4;
+            return v;
+          }
+          throw new Error("Unsupported CBOR length encoding");
+        };
+        const parse = () => {
+          const initial = bytes[offset++];
+          const mt = initial >> 5;
+          const ai = initial & 0x1f;
+          if (mt === 0) return readLen(ai);
+          if (mt === 1) return -1 - readLen(ai);
+          if (mt === 2) { const len = readLen(ai); const sl = bytes.slice(offset, offset + len); offset += len; return sl; }
+          if (mt === 3) { const len = readLen(ai); const sl = bytes.slice(offset, offset + len); offset += len; return new TextDecoder().decode(sl); }
+          if (mt === 4) { const len = readLen(ai); const arr = []; for (let i = 0; i < len; i++) arr.push(parse()); return arr; }
+          if (mt === 5) {
+            const len = readLen(ai);
+            const map = new Map();
+            for (let i = 0; i < len; i++) { const k = parse(); map.set(k, parse()); }
+            return map;
+          }
+          if (mt === 7) {
+            if (ai === 20) return false;
+            if (ai === 21) return true;
+            if (ai === 22) return null;
+            throw new Error("Unsupported CBOR simple value");
+          }
+          throw new Error(`Unsupported CBOR major type ${mt}`);
+        };
+        const value = parse();
+        return { value, offset };
+      }
+
+      function extractP256UncompressedHex(response) {
+        if (response.getPublicKey) {
+          const spki = response.getPublicKey();
+          if (spki) {
+            const raw = new Uint8Array(spki);
+            if (raw.length >= 65 && raw[raw.length - 65] === 0x04) {
+              return toHex(raw.slice(raw.length - 65));
+            }
+          }
+        }
+        // Fallback: parse CBOR attestationObject -> authData -> attestedCredentialData -> COSE_Key
+        const attBytes = new Uint8Array(response.attestationObject);
+        const attObj = decodeCbor(attBytes).value;
+        const authData = attObj.get("authData");
+        if (!authData || authData.length < 55) throw new Error("Invalid authData in attestationObject");
+        const view = new DataView(authData.buffer, authData.byteOffset, authData.byteLength);
+        const credLen = view.getUint16(53, false);
+        const coseStart = 55 + credLen;
+        const cose = decodeCbor(authData, coseStart).value;
+        const x = cose.get(-2);
+        const y = cose.get(-3);
+        if (!(x instanceof Uint8Array) || !(y instanceof Uint8Array) || x.length !== 32 || y.length !== 32) {
+          throw new Error("Could not extract 32-byte X/Y P-256 coordinates from COSE key");
+        }
+        const sec1 = new Uint8Array(65);
+        sec1[0] = 0x04;
+        sec1.set(x, 1);
+        sec1.set(y, 33);
+        return toHex(sec1);
+      }
+
+      // Parse ASN.1 DER ECDSA signature and normalize S to low-S (s <= n/2)
+      function derToLowSRaw64Hex(derBuf) {
+        const b = new Uint8Array(derBuf);
+        let p = 0;
+        if (b[p++] !== 0x30) throw new Error("DER signature must start with SEQUENCE (0x30)");
+        let seqLen = b[p++];
+        if (seqLen & 0x80) {
+          const nBytes = seqLen & 0x7f;
+          seqLen = 0;
+          for (let i = 0; i < nBytes; i++) seqLen = (seqLen << 8) | b[p++];
+        }
+        const readInt = () => {
+          if (b[p++] !== 0x02) throw new Error("DER integer expected (0x02)");
+          const len = b[p++];
+          let slice = b.slice(p, p + len);
+          p += len;
+          while (slice.length > 32 && slice[0] === 0x00) slice = slice.slice(1);
+          if (slice.length > 32) throw new Error("DER scalar exceeds 32 bytes");
+          const padded = new Uint8Array(32);
+          padded.set(slice, 32 - slice.length);
+          return padded;
+        };
+        const rBytes = readInt();
+        const sBytes = readInt();
+        let s = BigInt("0x" + toHex(sBytes));
+        if (s > P256_HALF_N) s = P256_N - s;
+        const sLowHex = s.toString(16).padStart(64, "0");
+        return toHex(rBytes) + sLowHex;
+      }
+
+      function validRpId() {
+        const h = location.hostname;
+        if (!h || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(":")) return undefined;
+        return h;
+      }
+
+      async function registerPlatformPasskey(label) {
+        if (!window.isSecureContext || !window.PublicKeyCredential) {
+          throw new Error("当前浏览器不支持或未处于安全上下文（需要 localhost 或 HTTPS）");
+        }
+        const rp = { name: "QSwitch 2.0 Testnet" };
+        const rpId = validRpId();
+        if (rpId) rp.id = rpId;
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            rp,
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: label, displayName: label },
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+            authenticatorSelection: {
+              authenticatorAttachment: "platform",
+              userVerification: "required",
+              residentKey: "preferred",
+            },
+            timeout: 60000,
+          },
+        });
+        const publicKeyHex = extractP256UncompressedHex(cred.response);
+        const credentialId = cred.id || bytesToB64url(new Uint8Array(cred.rawId));
+        return { credentialId, publicKeyHex };
+      }
+
+      async function signWebAuthnAssertion(challengeHex, credentialId) {
+        const challenge = fromHex(challengeHex);
+        const rpId = validRpId();
+        const opts = {
+          challenge,
+          allowCredentials: [{ type: "public-key", id: b64urlToBytes(credentialId), transports: ["internal"] }],
+          userVerification: "required",
+          timeout: 60000,
+        };
+        if (rpId) opts.rpId = rpId;
+        const assertion = await navigator.credentials.get({ publicKey: opts });
+        return {
+          authenticatorDataHex: toHex(assertion.response.authenticatorData),
+          clientDataJsonHex: toHex(assertion.response.clientDataJSON),
+          sigHex: derToLowSRaw64Hex(assertion.response.signature),
+        };
+      }
+
+      async function api(url, method = "GET", body = null) {
+        const res = await fetch(url, {
+          method,
+          headers: body ? { "Content-Type": "application/json" } : {},
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json();
+        if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      function setLog(id, obj) {
+        const el = $(id);
+        el.classList.remove("hidden");
+        el.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+      }
+
+      function setBadge(id, status, label) {
+        const el = $(id);
+        el.className = "badge";
+        if (status === "passed" || status === "confirmed") el.classList.add("ok");
+        else if (status === "pending") el.classList.add("warn");
+        else if (status === "error") el.classList.add("err");
+        el.textContent = label;
+      }
+
+      function renderState(s) {
+        currentState = s;
+        $("hdr-wallet").textContent = s.walletId ? `${s.walletId.slice(0, 6)}…${s.walletId.slice(-6)}` : "未部署";
+        if (s.walletId && s.stellarExpertUrl) {
+          $("hdr-link").href = s.stellarExpertUrl;
+          $("hdr-link").classList.remove("hidden");
+        } else {
+          $("hdr-link").classList.add("hidden");
+        }
+        $("hdr-bal").textContent = s.balanceUsdc || "0.00";
+        $("hdr-nonce").textContent = String(s.nonce ?? 0);
+        $("hdr-active").textContent = s.activeDeviceRole ? `Active: Device ${s.activeDeviceRole.toUpperCase()}` : "Active: —";
+        if (s.ready) {
+          $("hdr-srv").className = s.busy ? "badge warn" : "badge ok";
+          $("hdr-srv").textContent = s.busy ? "链上处理中…" : "Testnet 就绪";
+        } else if (s.initError) {
+          $("hdr-srv").className = "badge err";
+          $("hdr-srv").textContent = "初始化失败";
+        } else {
+          $("hdr-srv").className = "badge warn";
+          $("hdr-srv").textContent = "部署 Verifier 中…";
+        }
+
+        const cp = s.checkpoints || {};
+        setBadge("st-c1", cp.c1_device_a_register, cp.c1_device_a_register === "passed" ? "已通过" : "待执行");
+        setBadge("st-c2", cp.c2_device_a_pay_025, cp.c2_device_a_pay_025 === "passed" ? "已通过" : "待执行");
+        setBadge("st-off", cp.offline_airplane_mode, cp.offline_airplane_mode === "confirmed" ? "已确认" : "待确认");
+        setBadge("st-c3", cp.c3_device_b_recover, cp.c3_device_b_recover === "passed" ? "已通过" : "待执行");
+        setBadge("st-c4", cp.c4_device_b_pay_015, cp.c4_device_b_pay_015 === "passed" ? "已通过" : "待执行");
+        setBadge("st-c5", cp.c5_device_a_revoked, cp.c5_device_a_revoked === "passed" ? "已拦截 #3/#13" : "待执行");
+
+        const ready = Boolean(s.ready && !s.busy);
+        $("btn-c1").disabled = !ready || cp.c1_device_a_register === "passed";
+        $("btn-c2").disabled = !ready || cp.c1_device_a_register !== "passed" || cp.c2_device_a_pay_025 === "passed";
+        $("btn-off").disabled = !ready || cp.c2_device_a_pay_025 !== "passed" || cp.offline_airplane_mode === "confirmed";
+        $("btn-c3").disabled = !ready || cp.c2_device_a_pay_025 !== "passed" || cp.c3_device_b_recover === "passed";
+        $("btn-c4").disabled = !ready || cp.c3_device_b_recover !== "passed" || cp.c4_device_b_pay_015 === "passed";
+        $("btn-c5").disabled = !ready || cp.c4_device_b_pay_015 !== "passed" || cp.c5_device_a_revoked === "passed";
+
+        const tl = $("timeline");
+        if (!s.steps || !s.steps.length) {
+          tl.textContent = "尚无链上记录 / No steps recorded yet.";
+        } else {
+          tl.innerHTML = "";
+          for (const item of [...s.steps].reverse()) {
+            const div = document.createElement("div");
+            div.className = "timeline-item";
+            div.textContent = JSON.stringify(item);
+            tl.appendChild(div);
+          }
+        }
+      }
+
+      async function syncState() {
+        try {
+          const s = await api("/api/state");
+          renderState(s);
+        } catch (e) {
+          $("hdr-srv").className = "badge err";
+          $("hdr-srv").textContent = "连接断开";
+        }
+      }
+
+      if (!window.isSecureContext || !window.PublicKeyCredential) {
+        $("sec-banner").classList.remove("hidden");
+      }
+
+      $("btn-c1").addEventListener("click", async () => {
+        try {
+          setLog("log-c1", "等待系统本人验证（创建设备 A 硬件 Passkey）…");
+          const cred = await registerPlatformPasskey("device-a@qswitch.testnet");
+          setLog("log-c1", "Passkey 已创建，正在部署 Testnet 合约并转入 1.00 USDC…");
+          const s = await api("/api/device-a/register", "POST", cred);
+          saveLocalCred(s.walletId, "a", cred);
+          renderState(s);
+          setLog("log-c1", { walletId: s.walletId, balanceUsdc: s.balanceUsdc, step: s.steps.at(-1) });
+        } catch (e) { setLog("log-c1", `错误: ${e.message || e}`); }
+      });
+
+      $("btn-c2").addEventListener("click", async () => {
+        try {
+          const chal = await api("/api/pay/challenge", "POST", { role: "a", amountStroops: 2_500_000, nonce: 0 });
+          const localA = loadLocalCred(currentState.walletId, "a");
+          const credId = (localA && localA.credentialId) || chal.credentialId;
+          setLog("log-c2", "等待系统本人验证（设备 A 签名支付 0.25 USDC）…");
+          const assertion = await signWebAuthnAssertion(chal.challengeHex, credId);
+          setLog("log-c2", "正在提交 pay_webauthn 到 Stellar Testnet…");
+          const out = await api("/api/pay/submit", "POST", { role: "a", amountStroops: 2_500_000, nonce: 0, ...assertion });
+          renderState(out.state);
+          setLog("log-c2", { txHash: out.txHash, balanceUsdc: out.state.balanceUsdc });
+        } catch (e) { setLog("log-c2", `错误: ${e.message || e}`); }
+      });
+
+      $("btn-off").addEventListener("click", async () => {
+        try {
+          const s = await api("/api/offline-ack", "POST", {});
+          renderState(s);
+        } catch (e) { alert(e.message || e); }
+      });
+
+      $("btn-c3").addEventListener("click", async () => {
+        try {
+          setLog("log-c3", "等待系统本人验证（设备 B 创建新硬件 Passkey）…");
+          const cred = await registerPlatformPasskey("device-b@qswitch.testnet");
+          setLog("log-c3", "正在执行 initiate_recovery、#9 拦截、2/3 守护人、#14 拦截、Groth16 证明与 finalize_recovery（约 40s）…");
+          const out = await api("/api/device-b/recover", "POST", cred);
+          saveLocalCred(out.state.walletId, "b", cred);
+          renderState(out.state);
+          setLog("log-c3", out.state.steps.at(-1));
+        } catch (e) { setLog("log-c3", `错误: ${e.message || e}`); }
+      });
+
+      $("btn-c4").addEventListener("click", async () => {
+        try {
+          const chal = await api("/api/pay/challenge", "POST", { role: "b", amountStroops: 1_500_000, nonce: 1 });
+          const localB = loadLocalCred(currentState.walletId, "b");
+          const credId = (localB && localB.credentialId) || chal.credentialId;
+          setLog("log-c4", "等待系统本人验证（设备 B 签名支付 0.15 USDC）…");
+          const assertion = await signWebAuthnAssertion(chal.challengeHex, credId);
+          setLog("log-c4", "正在提交 pay_webauthn 到同一合约地址…");
+          const out = await api("/api/pay/submit", "POST", { role: "b", amountStroops: 1_500_000, nonce: 1, ...assertion });
+          renderState(out.state);
+          setLog("log-c4", { walletId: out.state.walletId, txHash: out.txHash, balanceUsdc: out.state.balanceUsdc });
+        } catch (e) { setLog("log-c4", `错误: ${e.message || e}`); }
+      });
+
+      $("btn-c5").addEventListener("click", async () => {
+        try {
+          const chal = await api("/api/pay/challenge", "POST", { role: "a", amountStroops: 1_500_000, nonce: currentState.nonce });
+          const localA = loadLocalCred(currentState.walletId, "a");
+          const credId = (localA && localA.credentialId) || chal.credentialId;
+          setLog("log-c5", "等待系统本人验证（重连后用旧设备 A 尝试付款，预期链上拒绝 #3/#13）…");
+          const assertion = await signWebAuthnAssertion(chal.challengeHex, credId);
+          const out = await api("/api/pay/submit", "POST", {
+            role: "a",
+            amountStroops: 1_500_000,
+            nonce: currentState.nonce,
+            expectRevoked: true,
+            ...assertion,
+          });
+          renderState(out.state);
+          setLog("log-c5", { revokedVerified: out.revokedVerified, payRevokedErr: out.payRevokedErr, reRecoverRevokedErr: out.reRecoverRevokedErr });
+        } catch (e) { setLog("log-c5", `错误: ${e.message || e}`); }
+      });
+
+      $("btn-refresh").addEventListener("click", syncState);
+      $("btn-reset").addEventListener("click", async () => {
+        try {
+          const s = await api("/api/reset", "POST", {});
+          renderState(s);
+          ["log-c1", "log-c2", "log-c3", "log-c4", "log-c5"].forEach((id) => $(id).classList.add("hidden"));
+        } catch (e) { alert(e.message || e); }
+      });
+
+      await syncState();
+      setInterval(() => {
+        if (!currentState || !currentState.ready || currentState.busy) syncState();
+      }, 4000);
+    </script>
+  </body>
+</html>

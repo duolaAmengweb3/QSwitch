@@ -819,6 +819,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
 dependencies = [
  "const-oid 0.9.6",
+ "pem-rfc7468",
  "zeroize",
 ]
 
@@ -923,6 +924,7 @@ dependencies = [
  "elliptic-curve",
  "rfc6979",
  "signature 2.2.0",
+ "spki 0.7.3",
 ]
 
 [[package]]
@@ -980,6 +982,8 @@ dependencies = [
  "ff",
  "generic-array",
  "group",
+ "pem-rfc7468",
+ "pkcs8 0.10.2",
  "rand_core 0.6.4",
  "sec1",
  "subtle",
@@ -1051,6 +1055,20 @@ name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
+
+[[package]]
+name = "fingerprint_vault_v1"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "fingerprint_vault_v2"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
 
 [[package]]
 name = "fnv"
@@ -1616,6 +1634,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
+name = "pem-rfc7468"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "88b39c9bfcfc231068454382784bb460aae594343fb030d46e9f50a645418412"
+dependencies = [
+ "base64ct",
+]
+
+[[package]]
 name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1711,9 +1738,11 @@ dependencies = [
  "ark-relations",
  "ark-serialize 0.6.0",
  "ark-snark",
+ "base64 0.22.1",
  "ed25519-dalek",
  "hex",
  "ml-dsa",
+ "p256",
  "rand",
  "serde",
  "serde_json",
@@ -1724,7 +1753,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "qswitch_disbursement"
+version = "0.1.0"
+dependencies = [
+ "soroban-poseidon",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "qswitch_fleet"
+version = "0.1.0"
+dependencies = [
+ "soroban-poseidon",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "qswitch_recoverable_wallet"
 version = "0.1.0"
 dependencies = [
  "soroban-poseidon",
@@ -1914,6 +1959,7 @@ dependencies = [
  "base16ct",
  "der 0.7.10",
  "generic-array",
+ "pkcs8 0.10.2",
  "subtle",
  "zeroize",
 ]

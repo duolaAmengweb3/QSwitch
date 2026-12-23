@@ -11,3 +11,8 @@ crates/**/test_snapshots/
 PREP.md
 scripts/check_testnet.sh
 .DS_Store
+baselines/
+artifacts/zk-track*/
+artifacts/track3-checkpoint.json
+artifacts/*.tmp
+

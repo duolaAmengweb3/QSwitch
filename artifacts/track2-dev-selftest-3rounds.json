@@ -1,0 +1,95 @@
+{
+  "track": "Track 2 — Lost-Phone Same-Address Recovery (AUTOMATED DEVELOPER SELF-TEST ONLY)",
+  "developer_self_test": true,
+  "human_testing_status": "BLOCKED — 0 physical phones attached (adb devices empty) and 0 independent human participants available on this single macOS M5 host.",
+  "dual_device_video_status": "BLOCKED — awaiting owner execution with 2 real physical devices per TRACK2-DUAL-DEVICE-RUNBOOK.md.",
+  "timestamp": "2026-12-22T09:09:08.908Z",
+  "network": "testnet",
+  "protocolVersion": 30,
+  "usdcSac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "verifierContractId": "CBIDPF5HWJDWCUDGSIPOZOGL2IFCUEAZCUYCC4BVNNW7U7VP4IRDNNYW",
+  "roundsCount": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "developerSelfTest": true,
+      "walletAddress": "CCRPWFJPS5DFQS2MNJ3WHEVQYDT4NA5F6OSTV7HAT3V3GRDUFPS4YFEB",
+      "addressUnchanged": true,
+      "startBalanceStroops": 10000000,
+      "midBalanceStroops": 7500000,
+      "endBalanceStroops": 6000000,
+      "recoveryElapsedMs": 38870,
+      "totalRoundMs": 80783,
+      "proveMs": 27,
+      "txs": {
+        "deploy": "9b5e576ff0387658ec0dd0f70d4da4e3e3d74c9126232e9cfef1f7dbc2b10634",
+        "payDeviceA": "8a28adf0e9318ff595a9d538c7367ca896677108f84b4bc740534f69478b7600",
+        "initRecovery": "5af0d17f03e29b4a536ec725e898e7312f17bdd78b9633ce91a19705f98532bf",
+        "guardian0Approve": "406fd0763c7f63d9b0c0f2cb0755fa12914d7da738e2089c408b7051c338b088",
+        "guardian1Approve": "3d88a0231ac7f1cab3fb92d4b06a092c29512d29e47660b490bbd2f0b329313c",
+        "finalizeRecovery": "ec53f2932acd3c0cf70a585641329f2f733f9a443ebd6e2ca1ab760b41bb91ff",
+        "payDeviceB": "d4b010803d75b2542901fb4a01e91c68e4b3731f088b71272ffcfe3055be83b1"
+      },
+      "rejections": {
+        "lowQuorumErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #9)",
+        "wrongCredErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #14)",
+        "dupErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #13)",
+        "oldSpendErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+      }
+    },
+    {
+      "round": 2,
+      "developerSelfTest": true,
+      "walletAddress": "CCU7I7QZAW5ME4IJDO7EHKIHJ3M36SHCBBLOV7ERC6ZWLSIPX4URM6NZ",
+      "addressUnchanged": true,
+      "startBalanceStroops": 10000000,
+      "midBalanceStroops": 7500000,
+      "endBalanceStroops": 6000000,
+      "recoveryElapsedMs": 41307,
+      "totalRoundMs": 86320,
+      "proveMs": 21,
+      "txs": {
+        "deploy": "87b8f0bb21be7c4e70efeaecc35bf9ee5d15aa75b50528ef85d23cb77e15aa22",
+        "payDeviceA": "701b1e797c9d586d44917257964213225db1c48b336bdbe4d1e9ebb3b96632d0",
+        "initRecovery": "d2392aa2972433af06584fdf2e7b10531e72aaeeecb885328185491878ee6387",
+        "guardian0Approve": "17c6db6dada10ed3fdaa2c7d508ce83325c741cfd2c719d950f34fe72ed6df82",
+        "guardian1Approve": "b26c57a0f6799addd5fb8adc3acad19ee2240800c2ebdf5619d0e336adbd8460",
+        "finalizeRecovery": "97ebc58447e4e026f5f4aead99b70f0099f6a44513010fc361a31fb8e420b882",
+        "payDeviceB": "9e58e7a1aa92f84a6250e1f5dbb9bc13cb272cd88bc107fba22b02dee2d2e1db"
+      },
+      "rejections": {
+        "lowQuorumErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #9)",
+        "wrongCredErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #14)",
+        "dupErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #13)",
+        "oldSpendErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+      }
+    },
+    {
+      "round": 3,
+      "developerSelfTest": true,
+      "walletAddress": "CAQ3RIVJ2DO7ANG676PFECT4PSAEH62HOK7BVMBRB34BO7WJKO73MRMK",
+      "addressUnchanged": true,
+      "startBalanceStroops": 10000000,
+      "midBalanceStroops": 7500000,
+      "endBalanceStroops": 6000000,
+      "recoveryElapsedMs": 47313,
+      "totalRoundMs": 92762,
+      "proveMs": 18,
+      "txs": {
+        "deploy": "bb9d36ba98140195ea6143834a519818fe07709bcd0606a9730e48bd9208c885",
+        "payDeviceA": "5d6ad3aae996bf796aba23208dec7c49e0c83b08f090eab4988e71d3028ff652",
+        "initRecovery": "e1ca104c0c93e8c8d58071226ba6e8e7c979243b99fdaecc6879405137a22cf4",
+        "guardian0Approve": "749c5e4276d3fab708c37a592f76f4f968a295ed90f276b29ac86bc6dc6bf57d",
+        "guardian1Approve": "cba9d553a7e0446e7404e50a93a3907b42318f73b6eccbefe14101e9eb329d97",
+        "finalizeRecovery": "3c3849c327dafcb588a97e5e7fccc31d56c21d28a33ec29a673d8ee3851f6cc8",
+        "payDeviceB": "583e302819d205b25d62596e6f1e7e078cb8ad1565e355e7c9e20565558afe43"
+      },
+      "rejections": {
+        "lowQuorumErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #9)",
+        "wrongCredErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #14)",
+        "dupErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #13)",
+        "oldSpendErr": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+      }
+    }
+  ]
+}

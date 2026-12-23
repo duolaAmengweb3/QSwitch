@@ -1,0 +1,959 @@
+{
+  "track": "Track 3 — Large-Scale Post-Quantum Upgrade Cost (Live Stellar Testnet)",
+  "timestamp": "2026-12-22T13:47:56.165Z",
+  "network": "testnet",
+  "protocolVersion": 30,
+  "baselines": {
+    "crossmint": "Crossmint/stellar-smart-account v2.0.0@0a07c3e56e61 -> main@407b7b0419dc (PR #160 V2ToV3 + SHA-256 ML-DSA-65)",
+    "fingerprint": "Local standalone fingerprint_vault_v1/v2 (SHA-256(pk), per-instance update_current_contract_wasm, no CAP-85, no Groth16)"
+  },
+  "nonEquivalentDisclosures": [
+    "Crossmint and Fingerprint baselines do NOT include built-in BN254 Groth16 seed recovery (QSwitch pre-enrolls 32B Poseidon2 seed commitment + verifier ref at deploy).",
+    "Crossmint v2.0.0 -> v4 adds full multisig/plugin/policy framework overhead (62,187 B WASM vs QSwitch 24,404 B).",
+    "80% cost reduction is evaluated separately on (a) pure migration cutover fees and (b) deploy + pre-enrollment + migration total lifecycle fees. Stored key-byte shrink (-98.36%) is NEVER counted as fee reduction."
+  ],
+  "ttlNote": "All 3 arms extend per-vault instance TTL (500,000 ledgers ~= 29 days) during active spend/migration calls. Idle vaults require explicit TTL renewal (extend_ttl per vault for Fingerprint vs 1x extend_fleet_ttl for QSwitch's shared ExternalRef + fleet instance; per-vault idle renewal still scales with N for idle vaults).",
+  "rentDriftNote": "Live Testnet crossed soroban_state_target_size_bytes (7,000,000,000 B), activating piecewise-linear rent surge (growth_factor=5000, sampled every 64 ledgers). Window avg bytes: cm10=7024822053, qs100=7032335871, fp100=7107157304. Compare same-window N=10 back-to-back rounds first; N=100 vs 10x cm10 reflects any rent drift between those ledgers.",
+  "uploads": {
+    "cmV2": {
+      "hash": "ed6c322782ac60ef7a286e1d11783d79ad662d73e85624f4e9b0907684b8f640",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 46901,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "cmV4": {
+      "hash": "2b9c465f8ba868d6da6ede081d172394d64a59c22cddefae5a5c39f50618d569",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 62187,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "fpV1": {
+      "hash": "2d9d6812ddb3412b75fdc814e2e8b761809da3f8d6177b283dd593821200d342",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 3750,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "fpV2": {
+      "hash": "f62e255cd22bdb7608579e4402c9e3cdd9bb1c04faa85cd8d642a8e0f6fc74ad",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 3917,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "qsV1": {
+      "hash": "3442b3088a76cd8107fbd61c014d93c26839ab2f6ab57997f162b23b2aa8a7dc",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 25677,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "qsV2": {
+      "hash": "5d767fb08579ab1bdbb1e12d68ea0c3af922737ae1474d3d9bb59fee12c299ac",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 24404,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "qsFleet": {
+      "hash": "4e007b5c55a8b72c7bb4aadada32c587e98672b4cef0337e1d90d607cc198949",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 21320,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "canary": {
+      "hash": "26d3221e9fb3af4e34aca44ae53cf2c0fade62ba1e3e635a058f68a236beda79",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 6393,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    },
+    "verifier": {
+      "hash": "781090cb11a8e16d6746e64ade81da82cd05862e43e2405dcf804423eb60723e",
+      "txHash": null,
+      "deduplicatedOnLedger": true,
+      "bytes": 4976,
+      "ledger": null,
+      "feeCharged": 0,
+      "resourceFee": 0,
+      "cpuInsn": 0,
+      "writeBytes": 0
+    }
+  },
+  "firstTimeUploadReferenceStroops": {
+    "note": "Measured on first live Testnet upload before ledger dedup (task-594 for cm/fp; QSwitch already cached from 1.0 deploy).",
+    "cmV2_46901B": 342233384,
+    "cmV4_62187B": 433309250,
+    "fpV1_3750B": 39156391,
+    "fpV2_3917B": 38688079
+  },
+  "tiers": [
+    {
+      "n": 1,
+      "rounds": 3,
+      "qswitch": [
+        {
+          "arm": "qswitch_cap85",
+          "n": 1,
+          "round": 1,
+          "elapsedMs": 95194,
+          "fleetContractId": "CD2RKNRKIEZGBR7LHF2MYUG4GEK5WK5XBOPCL3XVGOVGGJ4SRJNCXRQT",
+          "canaryContractId": "CBR3RI7KD554NXRSLC5PS6PJNXPGULUW6CT4NF5NWXJYFIFD3RPI3TLL",
+          "cutoverTx": "93d4be7a60ad70d4db43c98e29b3f4b983cb9f066a970663d793aee8ddbf30f0",
+          "deployFixedFees": 17457213,
+          "deployVaultsFees": 13591556,
+          "ttlExtendFleetRefFee": 1802,
+          "canaryTripFee": 746574,
+          "cap85CutoverFee": 5853,
+          "migrationTotalFees": 752427,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10200,
+          "avgDailyPqSpendFee": 21833,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382049,
+            "stateWindowAvgBytes": 7009378508,
+            "stateWindowTailBytes": 7049938560,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "qswitch_cap85",
+          "n": 1,
+          "round": 2,
+          "elapsedMs": 110764,
+          "fleetContractId": "CAOENETEQ6AE2SA44TLVJENVRO4ISENIWDWG3V4Y4JSAYKPZ4PXLC4RP",
+          "canaryContractId": "CB3PKB2AQOR6CX74MZHI7JPH3AJLEQ33DXPWE4DRJVHMF5AGPCIY54MB",
+          "cutoverTx": "bf85df7edd3d97150b45e6cb8e4386215bbd34575b8c6353fe56267293aec2df",
+          "deployFixedFees": 21886650,
+          "deployVaultsFees": 17040845,
+          "ttlExtendFleetRefFee": 1802,
+          "canaryTripFee": 935016,
+          "cap85CutoverFee": 5853,
+          "migrationTotalFees": 940869,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10198,
+          "avgDailyPqSpendFee": 21832,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382100,
+            "stateWindowAvgBytes": 7011891657,
+            "stateWindowTailBytes": 7050943280,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "qswitch_cap85",
+          "n": 1,
+          "round": 3,
+          "elapsedMs": 111994,
+          "fleetContractId": "CCXP6P53FYTSZ5DITC27IEH7PCADWCOACTQ2Z7S3UHXDYHJBBUXGD6SZ",
+          "canaryContractId": "CC2INXZCZCV5R3FWTGP4BAPOPKP5T4UM4A6O3LXDKR6IXCIYU5GWLST5",
+          "cutoverTx": "1629af0e83130651e433ef0b35432b1ddc27e0144d8b4471fcd3d29469465d2f",
+          "deployFixedFees": 26391667,
+          "deployVaultsFees": 20549011,
+          "ttlExtendFleetRefFee": 1802,
+          "canaryTripFee": 1126717,
+          "cap85CutoverFee": 5853,
+          "migrationTotalFees": 1132570,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10201,
+          "avgDailyPqSpendFee": 21833,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382191,
+            "stateWindowAvgBytes": 7014447733,
+            "stateWindowTailBytes": 7054187465,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "fingerprint": [
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 1,
+          "round": 1,
+          "elapsedMs": 69994,
+          "deployVaultsFees": 6166199,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 4108,
+          "migrationTxCount": 1,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382068,
+            "stateWindowAvgBytes": 7009378508,
+            "stateWindowTailBytes": 7049938560,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 1,
+          "round": 2,
+          "elapsedMs": 60569,
+          "deployVaultsFees": 7730639,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 4108,
+          "migrationTxCount": 1,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382122,
+            "stateWindowAvgBytes": 7011891657,
+            "stateWindowTailBytes": 7050943280,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 1,
+          "round": 3,
+          "elapsedMs": 69883,
+          "deployVaultsFees": 10936113,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 4108,
+          "migrationTxCount": 1,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382213,
+            "stateWindowAvgBytes": 7017041029,
+            "stateWindowTailBytes": 7057903384,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "crossmint": [
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 1,
+          "round": 1,
+          "elapsedMs": 90368,
+          "deployVaultsFees": 51472455,
+          "migrationTotalFees": 34803882,
+          "migrationTxCount": 5,
+          "dailyEd25519SpendFee": 15921,
+          "avgDailyPqSpendFee": 28336,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382082,
+            "stateWindowAvgBytes": 7011891657,
+            "stateWindowTailBytes": 7050943280,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 1,
+          "round": 2,
+          "elapsedMs": 84868,
+          "deployVaultsFees": 51472455,
+          "migrationTotalFees": 35627515,
+          "migrationTxCount": 5,
+          "dailyEd25519SpendFee": 15921,
+          "avgDailyPqSpendFee": 29363,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382134,
+            "stateWindowAvgBytes": 7011891657,
+            "stateWindowTailBytes": 7050943280,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 1,
+          "round": 3,
+          "elapsedMs": 80985,
+          "deployVaultsFees": 72823930,
+          "migrationTotalFees": 49214039,
+          "migrationTxCount": 5,
+          "dailyEd25519SpendFee": 17990,
+          "avgDailyPqSpendFee": 30405,
+          "verifiedCount": 1,
+          "allOldBlocked": true,
+          "manualOps": 1,
+          "rentContext": {
+            "latestLedger": 6382227,
+            "stateWindowAvgBytes": 7017041029,
+            "stateWindowTailBytes": 7057903384,
+            "targetBytes": 7000000000
+          }
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "rounds": 3,
+      "qswitch": [
+        {
+          "arm": "qswitch_cap85",
+          "n": 10,
+          "round": 1,
+          "elapsedMs": 204279,
+          "fleetContractId": "CDDC7UR3S6ICNGYNEDNXJRTCRJT4KWZVBVDQ6FHG5PPXKA2PUFK4QJSZ",
+          "canaryContractId": "CA3ZNCYGQ7J5XZUXYKR2HT4KEQRCJLIRLPAXC4VRWNJHY25QCTNISKGT",
+          "cutoverTx": "98be29b5dd19b3dc5dee7d47575a242353206839761ecbb4e5d89449d6bcdde5",
+          "deployFixedFees": 30962390,
+          "deployVaultsFees": 241083498,
+          "ttlExtendFleetRefFee": 1807,
+          "canaryTripFee": 1516961,
+          "cap85CutoverFee": 6015,
+          "migrationTotalFees": 1522976,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10204,
+          "avgDailyPqSpendFee": 21832,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382244,
+            "stateWindowAvgBytes": 7017041029,
+            "stateWindowTailBytes": 7057903384,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "qswitch_cap85",
+          "n": 10,
+          "round": 2,
+          "elapsedMs": 246659,
+          "fleetContractId": "CDWVEWXPFLLJHO2T6EY4ESZBXEJEW5IRJ6DX7SMPLXPTIQOTQZABXWES",
+          "canaryContractId": "CAQBGJLGVCUHQQH3B27I2ESSMW6DBMQNXA6BTOGQIQ5HJK4XEPJLEZZC",
+          "cutoverTx": "b0e30ebc0bd2ecf1371e74c9060d0c1721b42a130f59501febf95511df8d46dc",
+          "deployFixedFees": 40253259,
+          "deployVaultsFees": 313432880,
+          "ttlExtendFleetRefFee": 1807,
+          "canaryTripFee": 1716178,
+          "cap85CutoverFee": 6015,
+          "migrationTotalFees": 1722193,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10203,
+          "avgDailyPqSpendFee": 21833,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382357,
+            "stateWindowAvgBytes": 7022312440,
+            "stateWindowTailBytes": 7063082830,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "qswitch_cap85",
+          "n": 10,
+          "round": 3,
+          "elapsedMs": 204922,
+          "fleetContractId": "CDRPSKIUTS3H3VOYZV6L3ETYBUA3B7PUS7GHCDBEZQABHLV7KDJXLOS6",
+          "canaryContractId": "CCZSTAGYW5TQOO5WK34TDIBYDLSTKDPW3QQROGDLOUVPUKYZOHCNUZOU",
+          "cutoverTx": "9d93f13a5d6900b766c52d7cd6c9f4f9f18e9c59e0f14b53286b5cc042df22f1",
+          "deployFixedFees": 49262284,
+          "deployVaultsFees": 383587959,
+          "ttlExtendFleetRefFee": 1807,
+          "canaryTripFee": 2099569,
+          "cap85CutoverFee": 6015,
+          "migrationTotalFees": 2105584,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10205,
+          "avgDailyPqSpendFee": 21833,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382477,
+            "stateWindowAvgBytes": 7027423955,
+            "stateWindowTailBytes": 7065411105,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "fingerprint": [
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 10,
+          "round": 1,
+          "elapsedMs": 123720,
+          "deployVaultsFees": 125627510,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 41080,
+          "migrationTxCount": 10,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382284,
+            "stateWindowAvgBytes": 7019654131,
+            "stateWindowTailBytes": 7059833073,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 10,
+          "round": 2,
+          "elapsedMs": 144196,
+          "deployVaultsFees": 158315220,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 41080,
+          "migrationTxCount": 10,
+          "dailyEd25519SpendFee": 8323,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382406,
+            "stateWindowAvgBytes": 7024905125,
+            "stateWindowTailBytes": 7064305203,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 10,
+          "round": 3,
+          "elapsedMs": 70621,
+          "deployVaultsFees": 189451010,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 41080,
+          "migrationTxCount": 10,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382570,
+            "stateWindowAvgBytes": 7029906902,
+            "stateWindowTailBytes": 7065838939,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "crossmint": [
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 10,
+          "round": 1,
+          "elapsedMs": 240101,
+          "deployVaultsFees": 858634052,
+          "migrationTotalFees": 580143144,
+          "migrationTxCount": 50,
+          "dailyEd25519SpendFee": 19254,
+          "avgDailyPqSpendFee": 31669,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382309,
+            "stateWindowAvgBytes": 7019654131,
+            "stateWindowTailBytes": 7059833073,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 10,
+          "round": 2,
+          "elapsedMs": 206650,
+          "deployVaultsFees": 1054319690,
+          "migrationTotalFees": 719261768,
+          "migrationTxCount": 50,
+          "dailyEd25519SpendFee": 21250,
+          "avgDailyPqSpendFee": 33766,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382435,
+            "stateWindowAvgBytes": 7024905125,
+            "stateWindowTailBytes": 7064305203,
+            "targetBytes": 7000000000
+          }
+        },
+        {
+          "arm": "crossmint_v2_to_v4",
+          "n": 10,
+          "round": 3,
+          "elapsedMs": 150895,
+          "deployVaultsFees": 1281856770,
+          "migrationTotalFees": 904840186,
+          "migrationTxCount": 50,
+          "dailyEd25519SpendFee": 23354,
+          "avgDailyPqSpendFee": 36550,
+          "verifiedCount": 10,
+          "allOldBlocked": true,
+          "manualOps": 10,
+          "rentContext": {
+            "latestLedger": 6382584,
+            "stateWindowAvgBytes": 7029906902,
+            "stateWindowTailBytes": 7065838939,
+            "targetBytes": 7000000000
+          }
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "qswitch": [
+        {
+          "arm": "qswitch_cap85",
+          "n": 100,
+          "round": 1,
+          "elapsedMs": 996480,
+          "fleetContractId": "CDJF6FIKB42DE7JA4RQTT4JLC2HQ7OST4XJZG3KTNXDIVPXVBIMM6JOA",
+          "canaryContractId": "CCTYIE344K74FI4YNUO5BXK4POHN5RLRNZX45TQJXHM6BLGCSLYIOO42",
+          "cutoverTx": "7da6216e40658a40feadb3d950829871b039c6bd59aa140693b39b6196bfbae0",
+          "deployFixedFees": 57919553,
+          "deployVaultsFees": 4861051926,
+          "ttlExtendFleetRefFee": 1859,
+          "canaryTripFee": 2823561,
+          "cap85CutoverFee": 7628,
+          "migrationTotalFees": 2831189,
+          "migrationTxCount": 2,
+          "dailyEd25519SpendFee": 10258,
+          "avgDailyPqSpendFee": 21833,
+          "verifiedCount": 100,
+          "allOldBlocked": true,
+          "manualOps": 0,
+          "rentContext": {
+            "latestLedger": 6382614,
+            "stateWindowAvgBytes": 7032335871,
+            "stateWindowTailBytes": 7067559877,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "fingerprint": [
+        {
+          "arm": "fingerprint_per_vault",
+          "n": 100,
+          "round": 1,
+          "elapsedMs": 520037,
+          "deployVaultsFees": 6822121932,
+          "ttlExtendPerVaultFee": 1579,
+          "migrationTotalFees": 410800,
+          "migrationTxCount": 100,
+          "dailyEd25519SpendFee": 8324,
+          "avgDailyPqSpendFee": 20304,
+          "verifiedCount": 100,
+          "allOldBlocked": true,
+          "manualOps": 100,
+          "rentContext": {
+            "latestLedger": 6384608,
+            "stateWindowAvgBytes": 7107157304,
+            "stateWindowTailBytes": 7150973655,
+            "targetBytes": 7000000000
+          }
+        }
+      ],
+      "crossmint": []
+    }
+  ],
+  "faultInjectionLegacyCohort": [
+    {
+      "id": "CD76NZWCLQCZIK5HGBAHHQ2JTPMA7JYHC7MOFVP5N7GVXSV6O7TMZORL",
+      "unregisteredFleetId": "CAUGTWV4JRTMVK2R5FNF5WYMCPLACNOMWAWKWWXU7BAKNZNMCZMOY2IL",
+      "prepared": false,
+      "status": "PINPOINT_ERROR_UNPREPARED_AND_UNLOCKED",
+      "errorDetail": "❌ error: transaction simulation failed: HostError: Error(Contract, #1)",
+      "skippedSilently": false,
+      "locked": false,
+      "peacetimeRecoveryTx": "23fb8b5008ed533f19534c09eff8591945a7566d02a2fc1322bc215b3f89a094"
+    },
+    {
+      "id": "CBGYPG7TWWSGNSLVO6TX2SUDI7TR4FVSCMZIACGQO5VGUNGRI5XS2F6L",
+      "unregisteredFleetId": "CAUGTWV4JRTMVK2R5FNF5WYMCPLACNOMWAWKWWXU7BAKNZNMCZMOY2IL",
+      "prepared": false,
+      "status": "PINPOINT_ERROR_UNPREPARED_AND_UNLOCKED",
+      "errorDetail": "❌ error: transaction simulation failed: HostError: Error(Contract, #1)",
+      "skippedSilently": false,
+      "locked": false,
+      "peacetimeRecoveryTx": "a478a80aa36942b98c010b03047c851d00223ffa2b436752797f781429c532ff"
+    },
+    {
+      "id": "CDJF6FIKB42DE7JA4RQTT4JLC2HQ7OST4XJZG3KTNXDIVPXVBIMM6JOA",
+      "prepared": true,
+      "status": "IDEMPOTENT_NO_DOUBLE_BILL",
+      "errorDetail": "❌ error: transaction simulation failed: HostError: Error(Contract, #2)",
+      "skippedSilently": false,
+      "locked": false,
+      "duplicateBilled": false
+    }
+  ],
+  "costAnalysis": {
+    "sameWindowN10Comparison": {
+      "qswitchAvgMigrationFees": 1783584,
+      "fingerprintAvgMigrationFees": 41080,
+      "crossmintAvgMigrationFees": 734748366,
+      "migrationReductionVsCrossmintPct": 99.76,
+      "migrationReductionVsFingerprintPct": -4241.73,
+      "deployPlusMigReductionVsCrossmintPct": 80.29,
+      "target80PctMigrationVsCrossmint": "达标",
+      "target80PctMigrationVsFingerprint": "未达标",
+      "target80PctLifecycleVsCrossmint": "达标"
+    },
+    "measuredMigrationFeeReductionVsCrossmintAt100Pct": 99.96,
+    "measuredMigrationFeeReductionVsFingerprintAt100Pct": -589.19,
+    "cap85CutoverOnlyReductionVsFingerprintAt100Pct": 98.14,
+    "measuredDeployPlusMigReductionVsCrossmintAt100Pct": 72.65,
+    "target80PctMigrationVsCrossmint": "达标",
+    "target80PctMigrationVsFingerprint": "未达标",
+    "target80PctLifecycleVsCrossmint": "未达标",
+    "tierVariance": {
+      "N=1": {
+        "qswitch": {
+          "deployVaultsFees": {
+            "min": 13591556,
+            "avg": 17060471,
+            "max": 20549011
+          },
+          "deployFixedFees": {
+            "min": 17457213,
+            "avg": 21911843,
+            "max": 26391667
+          },
+          "canaryTripFee": {
+            "min": 746574,
+            "avg": 936102,
+            "max": 1126717
+          },
+          "cap85CutoverFee": {
+            "min": 5853,
+            "avg": 5853,
+            "max": 5853
+          },
+          "migrationTotalFees": {
+            "min": 752427,
+            "avg": 941955,
+            "max": 1132570
+          },
+          "ttlExtendFleetRefFee": {
+            "min": 1802,
+            "avg": 1802,
+            "max": 1802
+          },
+          "dailyEd25519SpendFee": {
+            "min": 10198,
+            "avg": 10200,
+            "max": 10201
+          },
+          "avgDailyPqSpendFee": {
+            "min": 21832,
+            "avg": 21833,
+            "max": 21833
+          },
+          "elapsedMs": {
+            "min": 95194,
+            "avg": 105984,
+            "max": 111994
+          },
+          "migrationTxCount": {
+            "min": 2,
+            "avg": 2,
+            "max": 2
+          }
+        },
+        "fingerprint": {
+          "deployVaultsFees": {
+            "min": 6166199,
+            "avg": 8277650,
+            "max": 10936113
+          },
+          "migrationTotalFees": {
+            "min": 4108,
+            "avg": 4108,
+            "max": 4108
+          },
+          "ttlExtendPerVaultFee": {
+            "min": 1579,
+            "avg": 1579,
+            "max": 1579
+          },
+          "dailyEd25519SpendFee": {
+            "min": 8324,
+            "avg": 8324,
+            "max": 8324
+          },
+          "avgDailyPqSpendFee": {
+            "min": 20304,
+            "avg": 20304,
+            "max": 20304
+          },
+          "elapsedMs": {
+            "min": 60569,
+            "avg": 66815,
+            "max": 69994
+          },
+          "migrationTxCount": {
+            "min": 1,
+            "avg": 1,
+            "max": 1
+          }
+        },
+        "crossmint": {
+          "deployVaultsFees": {
+            "min": 51472455,
+            "avg": 58589613,
+            "max": 72823930
+          },
+          "migrationTotalFees": {
+            "min": 34803882,
+            "avg": 39881812,
+            "max": 49214039
+          },
+          "dailyEd25519SpendFee": {
+            "min": 15921,
+            "avg": 16611,
+            "max": 17990
+          },
+          "avgDailyPqSpendFee": {
+            "min": 28336,
+            "avg": 29368,
+            "max": 30405
+          },
+          "elapsedMs": {
+            "min": 80985,
+            "avg": 85407,
+            "max": 90368
+          },
+          "migrationTxCount": {
+            "min": 5,
+            "avg": 5,
+            "max": 5
+          }
+        }
+      },
+      "N=10": {
+        "qswitch": {
+          "deployVaultsFees": {
+            "min": 241083498,
+            "avg": 312701446,
+            "max": 383587959
+          },
+          "deployFixedFees": {
+            "min": 30962390,
+            "avg": 40159311,
+            "max": 49262284
+          },
+          "canaryTripFee": {
+            "min": 1516961,
+            "avg": 1777569,
+            "max": 2099569
+          },
+          "cap85CutoverFee": {
+            "min": 6015,
+            "avg": 6015,
+            "max": 6015
+          },
+          "migrationTotalFees": {
+            "min": 1522976,
+            "avg": 1783584,
+            "max": 2105584
+          },
+          "ttlExtendFleetRefFee": {
+            "min": 1807,
+            "avg": 1807,
+            "max": 1807
+          },
+          "dailyEd25519SpendFee": {
+            "min": 10203,
+            "avg": 10204,
+            "max": 10205
+          },
+          "avgDailyPqSpendFee": {
+            "min": 21832,
+            "avg": 21833,
+            "max": 21833
+          },
+          "elapsedMs": {
+            "min": 204279,
+            "avg": 218620,
+            "max": 246659
+          },
+          "migrationTxCount": {
+            "min": 2,
+            "avg": 2,
+            "max": 2
+          }
+        },
+        "fingerprint": {
+          "deployVaultsFees": {
+            "min": 125627510,
+            "avg": 157797913,
+            "max": 189451010
+          },
+          "migrationTotalFees": {
+            "min": 41080,
+            "avg": 41080,
+            "max": 41080
+          },
+          "ttlExtendPerVaultFee": {
+            "min": 1579,
+            "avg": 1579,
+            "max": 1579
+          },
+          "dailyEd25519SpendFee": {
+            "min": 8323,
+            "avg": 8324,
+            "max": 8324
+          },
+          "avgDailyPqSpendFee": {
+            "min": 20304,
+            "avg": 20304,
+            "max": 20304
+          },
+          "elapsedMs": {
+            "min": 70621,
+            "avg": 112846,
+            "max": 144196
+          },
+          "migrationTxCount": {
+            "min": 10,
+            "avg": 10,
+            "max": 10
+          }
+        },
+        "crossmint": {
+          "deployVaultsFees": {
+            "min": 858634052,
+            "avg": 1064936837,
+            "max": 1281856770
+          },
+          "migrationTotalFees": {
+            "min": 580143144,
+            "avg": 734748366,
+            "max": 904840186
+          },
+          "dailyEd25519SpendFee": {
+            "min": 19254,
+            "avg": 21286,
+            "max": 23354
+          },
+          "avgDailyPqSpendFee": {
+            "min": 31669,
+            "avg": 33995,
+            "max": 36550
+          },
+          "elapsedMs": {
+            "min": 150895,
+            "avg": 199215,
+            "max": 240101
+          },
+          "migrationTxCount": {
+            "min": 50,
+            "avg": 50,
+            "max": 50
+          }
+        }
+      }
+    },
+    "perVaultFeesStroops": {
+      "crossmintDeploy": 106493684,
+      "crossmintMigration": 73474837,
+      "crossmintDailyEd25519Spend": 21286,
+      "crossmintDailyPqSpend": 33995,
+      "crossmintDailyPqDelta": 12709,
+      "fingerprintDeploy": 68221219,
+      "fingerprintMigration": 4108,
+      "fingerprintTtlExtend500k": 1579,
+      "fingerprintDailyEd25519Spend": 8324,
+      "fingerprintDailyPqSpend": 20304,
+      "fingerprintDailyPqDelta": 11980,
+      "qswitchDeployPreEnrolled": 48610519,
+      "qswitchCanaryTripFee": 2823561,
+      "qswitchCap85CutoverOnlyFee": 7628,
+      "qswitchMigrationFixedForFleet": 2831189,
+      "qswitchTtlExtendFleetRef": 1859,
+      "qswitchDailyEd25519Spend": 10258,
+      "qswitchDailyPqSpend": 21833,
+      "qswitchDailyPqDelta": 11575
+    },
+    "samePeriod30dTotal100VaultsByFrequency": [
+      {
+        "txPerMonth": 1,
+        "crossmint100Stroops": 18000251533,
+        "fingerprint100Stroops": 6824721032,
+        "qswitch100Stroops": 4923987827
+      },
+      {
+        "txPerMonth": 5,
+        "crossmint100Stroops": 18013849533,
+        "fingerprint100Stroops": 6832842632,
+        "qswitch100Stroops": 4932721027
+      },
+      {
+        "txPerMonth": 30,
+        "crossmint100Stroops": 18098837033,
+        "fingerprint100Stroops": 6883602632,
+        "qswitch100Stroops": 4987303527
+      }
+    ],
+    "breakEvenMigrationFleetSizeVsFingerprint": 690,
+    "modelExtrapolationOneMillionAccounts_DO_NOT_CONFUSE_WITH_LIVE": {
+      "label": "模型推算 (MODEL EXTRAPOLATION ONLY — NOT live measured)",
+      "n": 1000000,
+      "crossmintMigrationOnlyStroops": 73474836600000,
+      "fingerprintMigrationOnlyStroops": 4108000000,
+      "qswitchMigrationFixedStroops": 2831189
+    }
+  }
+}

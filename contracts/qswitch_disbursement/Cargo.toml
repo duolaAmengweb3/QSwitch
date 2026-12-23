@@ -1,0 +1,12 @@
+[package]
+name = "qswitch_disbursement"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+soroban-poseidon = { workspace = true }

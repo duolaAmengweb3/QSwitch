@@ -1,0 +1,891 @@
+{
+  "track": "Track 1 — Incident-Resilient Payouts (Live Stellar Testnet)",
+  "baselineRef": "stellar/stellar-disbursement-platform-backend@17660115b5 (v7.2.0 cmd/distribution_account_cmd_service.go)",
+  "timestamp": "2026-12-22T09:19:56.353Z",
+  "network": "testnet",
+  "protocolVersion": 30,
+  "usdcSac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "roundsCount": 3,
+  "summary": {
+    "qswitchAvgTtfrMs": 24643,
+    "sdpAvgTtfrMs": 31667,
+    "qswitchAvgTotalBatchMs": 169227,
+    "sdpAvgTotalBatchMs": 100412,
+    "qswitchAvgFeesStroops": 2052826,
+    "sdpAvgFeesStroops": 1800,
+    "qswitchManualOps": 0,
+    "sdpManualOps": 5
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "totalPayouts": 10,
+      "totalAmountStroops": 15500000,
+      "recipientAccount": "GATBU3GPICKW5PAAT6VSVZONXE3GC7E7MYR27URIITVWMPXRZTCVAHK3",
+      "qswitch": {
+        "contractId": "CAFS6VX26ZQIG7HOO4NDKW3CY7B7MKASJBXZJLWLQ24TIMZR62C4OA5D",
+        "canaryId": "CCTF4ZPKH6JN6AWGRWYCDU5F66FOG3WZ2PSQIHJSL72TRPVI2JPOQL5C",
+        "cutoverLedger": 6381357,
+        "timeToFirstRecoveryMs": 26911,
+        "totalBatchMs": 177384,
+        "totalFeesChargedStroops": 2051422,
+        "manualOps": 0,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "rejections": [
+          {
+            "attack": "old_key_post_cutover",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #2)"
+          },
+          {
+            "attack": "receipt_loss_duplicate_retry_p3",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #6)"
+          },
+          {
+            "attack": "tampered_amount_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "tampered_recipient_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "unapproved_payout_id_10",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #12)"
+          },
+          {
+            "attack": "backup_unavailable_pause_p7",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #11)"
+          }
+        ],
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "347c304891c7093e179e7550e68a7eb345b71de8acab14e053f9dcebd461d589",
+            "ledger": 6381345,
+            "feeCharged": 190798,
+            "resourceFee": 222584,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1500000,
+            "txHash": "74d4093ea0e917a6525cb43c9dc9f3a975c8fbdc15557b76baf26bb24afdd700",
+            "ledger": 6381347,
+            "feeCharged": 190798,
+            "resourceFee": 222584,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 2000000,
+            "txHash": "be2f3b811cb4612b61efaad7943a1f3e9c921e6a92e4394a591643212b3f14d8",
+            "ledger": 6381349,
+            "feeCharged": 190798,
+            "resourceFee": 222584,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "35a4ea0eee6ebde2c3a26431fd25efe1917bbe62e7f658f2b40fd6f0c17dae7e",
+            "ledger": 6381351,
+            "feeCharged": 190798,
+            "resourceFee": 222584,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": 1,
+            "amount": 2500000,
+            "txHash": "08821764ab0307082a09a96d2b4be209bfde7f131a6818440e6dba9a25a23c71",
+            "ledger": 6381354,
+            "feeCharged": 190798,
+            "resourceFee": 222584,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "33de5a859fdbb0143c75a63204b599f592539422bdbbf491566c2790d6c09e4c",
+            "ledger": 6381360,
+            "feeCharged": 203323,
+            "resourceFee": 235776,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1000000,
+            "txHash": "ca1a42d4ba7e9e814c2be150d00cfe8add835a194eb83618f2b1ece7357444b5",
+            "ledger": 6381361,
+            "feeCharged": 203323,
+            "resourceFee": 235776,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 2000000,
+            "txHash": "aeabe088d819c0a0b03b89a74df964b3709724177e0069782c6843ae638616cf",
+            "ledger": 6381368,
+            "feeCharged": 203323,
+            "resourceFee": 235776,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "fd56faa343a4b46f6dc16d035683d0aa8f3874c0bc3d8f1cc201728f6bb56b97",
+            "ledger": 6381370,
+            "feeCharged": 203323,
+            "resourceFee": 235776,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "b5e2f496d496c5824d6a28d115091723d329c88ea64b52ee85250e0c3caf6ae1",
+            "ledger": 6381372,
+            "feeCharged": 203323,
+            "resourceFee": 235776,
+            "cpuInsn": 6536709
+          }
+        ]
+      },
+      "sdp": {
+        "oldDistributionRetired": true,
+        "rotationSteps": [
+          "pause_tss",
+          "create_account",
+          "change_trust_new",
+          "transfer_remaining_usdc",
+          "remove_trustline_old",
+          "account_merge",
+          "reconcile_horizon",
+          "resume_tss"
+        ],
+        "timeToFirstRecoveryMs": 28506,
+        "totalBatchMs": 98666,
+        "totalFeesChargedStroops": 1800,
+        "manualOps": 5,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "9be7dc803c4e3f066f16c298e990aa235ddfac790b1ff3f43ae14713aa307ce0",
+            "ledger": 6381379,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1500000,
+            "txHash": "b6774410c755574f8cc642ca4461467c23b9e227143e1071519167c28b9b92d1",
+            "ledger": 6381380,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 2000000,
+            "txHash": "52b7b5d52230656ed7055f6a48ba326e489b3e067d2e74347e05edf42298a9b3",
+            "ledger": 6381381,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "c998d820607d32fa32cc7a66d488afb7c5427fe5d001434a29d0c795bb417352",
+            "ledger": 6381382,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": "sdp_old_ed25519",
+            "amount": 2500000,
+            "txHash": "a143e451c16f803468dc2510d31d04807d04a4fda04eec55db00b798e0db2b59",
+            "ledger": 6381383,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "b4d6c07234bc21e85acbd0a15ae50519b5b1e634a9cbbab0caeb38d5670912f1",
+            "ledger": 6381389,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1000000,
+            "txHash": "3fe2036d65dbe1aef4406c23b89b37fea813ae2a883feae603164a47ad8c9687",
+            "ledger": 6381390,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 2000000,
+            "txHash": "0d7e3254d2b8335f29f55e8a9244fd1c9c5aa700146ed0d16a379ef6622929bf",
+            "ledger": 6381391,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "9c0396b5aee0bc7d57ba59339309144ee3b64305f09d5d89f6a37b7dbebd1ab9",
+            "ledger": 6381392,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "07ee2096a624ee605c98af95da29d47aacb86c594e99af0f9c62c4820a162079",
+            "ledger": 6381393,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "totalPayouts": 10,
+      "totalAmountStroops": 15500000,
+      "recipientAccount": "GAU4KVDZSPZSVQ3ORD2WC556N63EKXPUY2KTQ5EYMYYYOUD3IT3M5PTA",
+      "qswitch": {
+        "contractId": "CCEKOG2TSLB4EPJPWG52FJST45CRAIT3JJ236WECHZ33K4EOQF7F5W4D",
+        "canaryId": "CACQGZZOVRLELD63Q4BZ6DA6BV6WHMTKOAYO3SLVEST2A2PXX2DLY3HK",
+        "cutoverLedger": 6381410,
+        "timeToFirstRecoveryMs": 21955,
+        "totalBatchMs": 140201,
+        "totalFeesChargedStroops": 2052885,
+        "manualOps": 0,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "rejections": [
+          {
+            "attack": "old_key_post_cutover",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #2)"
+          },
+          {
+            "attack": "receipt_loss_duplicate_retry_p3",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #6)"
+          },
+          {
+            "attack": "tampered_amount_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "tampered_recipient_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "unapproved_payout_id_10",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #12)"
+          },
+          {
+            "attack": "backup_unavailable_pause_p7",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #11)"
+          }
+        ],
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "014ba9c1a3a555a7b9697abd19733195a959a47e1d50b28064d26b6e55172cb0",
+            "ledger": 6381403,
+            "feeCharged": 190941,
+            "resourceFee": 222748,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1500000,
+            "txHash": "d3d8c3f1b4bc74fb458ff5544143d16f7b61acb6fee8ce7faacd4cd6c68465f1",
+            "ledger": 6381404,
+            "feeCharged": 190941,
+            "resourceFee": 222748,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 2000000,
+            "txHash": "6132924c632f70074911558591eb185ddb59597aebdbd40a9314eed38ba81967",
+            "ledger": 6381405,
+            "feeCharged": 190941,
+            "resourceFee": 222748,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "6a3613a2ee08ac5a2632275f95a26d1fa619fe5bdc8a7bf4f0ce47ab2e4ea4ba",
+            "ledger": 6381406,
+            "feeCharged": 190941,
+            "resourceFee": 222748,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": 1,
+            "amount": 2500000,
+            "txHash": "aaf428f658dec2eac10b8df2ff81a2b7e349756e57bdbe50fa2a5c1628b642fc",
+            "ledger": 6381408,
+            "feeCharged": 190941,
+            "resourceFee": 222748,
+            "cpuInsn": 2718118
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "583b09dfa3557192c5fadb0a97e2d33e5e7c7fe5ffe2a292990367a159c640ba",
+            "ledger": 6381412,
+            "feeCharged": 203466,
+            "resourceFee": 235940,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1000000,
+            "txHash": "bee544cfb7a043e3d0ca0f19fb7954353e74430bf3f638128a12eaac89dd2976",
+            "ledger": 6381415,
+            "feeCharged": 203466,
+            "resourceFee": 235940,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 2000000,
+            "txHash": "f26f73b515054b6a6c97e9efd4bc6adbdd9aaa2a2739102709da57a2809b0415",
+            "ledger": 6381420,
+            "feeCharged": 203466,
+            "resourceFee": 235940,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "cf57d2b5dacf5d9ad8549eac36d99f2c76fca11ffaca69d02a332941ffceb55d",
+            "ledger": 6381421,
+            "feeCharged": 203466,
+            "resourceFee": 235940,
+            "cpuInsn": 6536709
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "b9cb1a706da36cf90e0b4c69972f212622cca4ab63f492afb97f46fa720bc4a7",
+            "ledger": 6381423,
+            "feeCharged": 203466,
+            "resourceFee": 235940,
+            "cpuInsn": 6536709
+          }
+        ]
+      },
+      "sdp": {
+        "oldDistributionRetired": true,
+        "rotationSteps": [
+          "pause_tss",
+          "create_account",
+          "change_trust_new",
+          "transfer_remaining_usdc",
+          "remove_trustline_old",
+          "account_merge",
+          "reconcile_horizon",
+          "resume_tss"
+        ],
+        "timeToFirstRecoveryMs": 33460,
+        "totalBatchMs": 96085,
+        "totalFeesChargedStroops": 1800,
+        "manualOps": 5,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "166633ee37407943482e00f105c7a0463e6547f53c62fb0b36ad50baa092a0e7",
+            "ledger": 6381428,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1500000,
+            "txHash": "95003af8d4c804f24009127a6cecf34728f42fbf214b2729a1a5ca8f8d89565e",
+            "ledger": 6381429,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 2000000,
+            "txHash": "d13ad623d7c55ec4ea0f38851328dce069c7219a1c8e085a21fad4fc741c49e6",
+            "ledger": 6381430,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "27b93fa2b0bdcb10bf631d9afa3ae93c04513ce0d0a4987621b4d8c211d82115",
+            "ledger": 6381431,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": "sdp_old_ed25519",
+            "amount": 2500000,
+            "txHash": "0212a8aca635793f6fd320e0ff66c3bbc9f98584dc59adc92537a207234a1d62",
+            "ledger": 6381432,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "7ac442b315894699ca483c33aecb2d6d33a4828f1a1d301b0148d64dfe2ff82e",
+            "ledger": 6381439,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1000000,
+            "txHash": "12ac18abdec7ed260321c62108f490079f9a8e6852fea2fae6a55574125ff0db",
+            "ledger": 6381440,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 2000000,
+            "txHash": "fa03c03f1f2d462756686b65468a5a49ff1826e331ce6bdd459ad8beee539501",
+            "ledger": 6381441,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "6e70603dbfdad064219d4d956f6fb12df73ff361c2d016b42203c452e9b9f015",
+            "ledger": 6381442,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "15fad501fbe3c078f3bbff7768e26c01846937ebe5b5ac7d85e49a5b8ed3bb18",
+            "ledger": 6381443,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "totalPayouts": 10,
+      "totalAmountStroops": 15500000,
+      "recipientAccount": "GCTL6LBJMHK5YY7LGTUQJGM2YSI7UCBDZBPMIH4A4J6NJHHSKADUBJ4D",
+      "qswitch": {
+        "contractId": "CD5QWELBO4ADJ3YSZY5S6JBQ7ERILXGYBRQUPLRUSYXJ55QTKBHYZAIM",
+        "canaryId": "CDMQVSFQAYSG2JQ4DG6VTDOBB24LYM3SHN3PSXZJ5Q7TKHB6T2FSVRFR",
+        "cutoverLedger": 6381468,
+        "timeToFirstRecoveryMs": 25062,
+        "totalBatchMs": 190096,
+        "totalFeesChargedStroops": 2054171,
+        "manualOps": 0,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "rejections": [
+          {
+            "attack": "old_key_post_cutover",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #2)"
+          },
+          {
+            "attack": "receipt_loss_duplicate_retry_p3",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #6)"
+          },
+          {
+            "attack": "tampered_amount_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "tampered_recipient_p5",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #3)"
+          },
+          {
+            "attack": "unapproved_payout_id_10",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #12)"
+          },
+          {
+            "attack": "backup_unavailable_pause_p7",
+            "reason": "❌ error: transaction simulation failed: HostError: Error(Contract, #11)"
+          }
+        ],
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "4c596ecc0be470c3d58cf3579bd059be3fa408093ec8290f5ae2560f27629dcd",
+            "ledger": 6381457,
+            "feeCharged": 191067,
+            "resourceFee": 222893,
+            "cpuInsn": 2718318
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1500000,
+            "txHash": "48298b0444ca6c72075ed05b4dbe2c623ed7bdeacf595ae7ec140f55c453486e",
+            "ledger": 6381458,
+            "feeCharged": 191067,
+            "resourceFee": 222893,
+            "cpuInsn": 2718318
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 2000000,
+            "txHash": "e645d51c55a7dba7ea51547a9a1f3b712f448787ccf8b32aafaac46ad4325920",
+            "ledger": 6381460,
+            "feeCharged": 191067,
+            "resourceFee": 222893,
+            "cpuInsn": 2718318
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": 1,
+            "amount": 1000000,
+            "txHash": "5003969c6ec022d016863522bcba5b3dd04ccc8eab7c195c5d9c2534fb4a3982",
+            "ledger": 6381463,
+            "feeCharged": 191067,
+            "resourceFee": 222893,
+            "cpuInsn": 2718318
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": 1,
+            "amount": 2500000,
+            "txHash": "4b52b9a1fd76c53afcb0063394939074d882246cda00ce5cc7551b2a4f9a80f5",
+            "ledger": 6381465,
+            "feeCharged": 191067,
+            "resourceFee": 222893,
+            "cpuInsn": 2718318
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "a8c485b4ae43c6901d650d1e8178d97b27229124cdfafc8d422af274383dcdf8",
+            "ledger": 6381470,
+            "feeCharged": 203592,
+            "resourceFee": 236085,
+            "cpuInsn": 6536909
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1000000,
+            "txHash": "f4bd296661154a8d36ed88704a3b0a5fb34804d8e846fdc5764c91da77d3da22",
+            "ledger": 6381474,
+            "feeCharged": 203592,
+            "resourceFee": 236085,
+            "cpuInsn": 6536909
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 2000000,
+            "txHash": "77c6ef794acd8cf02c295e5d0490620ea2c9519873d9626ee353331a9558375e",
+            "ledger": 6381482,
+            "feeCharged": 203592,
+            "resourceFee": 236085,
+            "cpuInsn": 6536909
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "bb6d393710eb4126fa2c24542d77b921dc95cdd22197c51cb1686109bdb412f3",
+            "ledger": 6381484,
+            "feeCharged": 203592,
+            "resourceFee": 236085,
+            "cpuInsn": 6536909
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": 2,
+            "amount": 1500000,
+            "txHash": "6749cf67b8faaa491f96120ed3666895fd1b931f2f76a28ce74c134370301ac7",
+            "ledger": 6381485,
+            "feeCharged": 203592,
+            "resourceFee": 236085,
+            "cpuInsn": 6536909
+          }
+        ]
+      },
+      "sdp": {
+        "oldDistributionRetired": true,
+        "rotationSteps": [
+          "pause_tss",
+          "create_account",
+          "change_trust_new",
+          "transfer_remaining_usdc",
+          "remove_trustline_old",
+          "account_merge",
+          "reconcile_horizon",
+          "resume_tss"
+        ],
+        "timeToFirstRecoveryMs": 33036,
+        "totalBatchMs": 106485,
+        "totalFeesChargedStroops": 1800,
+        "manualOps": 5,
+        "oldKeyPostCutoverOk": 0,
+        "tamperedOrUnapprovedOk": 0,
+        "duplicatesPaid": 0,
+        "unexplainedDeltaStroops": 0,
+        "receipts": [
+          {
+            "payoutId": 0,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "3839e75a16eea70c82ac31de7c0ad7d44fa71dc94060c9e66e9e68dd8e24fd7f",
+            "ledger": 6381490,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 1,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1500000,
+            "txHash": "a0e65e8ba6ecd0e3189a8d9b0b773a247aaf7116f19ca808a9b6aff92f678269",
+            "ledger": 6381491,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 2,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 2000000,
+            "txHash": "47b2fdce2c9d1f29536c911fb0f7e470cd0fe2648703b0a4ea71aefa3b6f1053",
+            "ledger": 6381492,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 3,
+            "phase": "pre_cutover",
+            "mode": "sdp_old_ed25519",
+            "amount": 1000000,
+            "txHash": "69f57bd2522196b86966d2825da696d31c325c72da850340c4520ed6156b5018",
+            "ledger": 6381493,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 4,
+            "phase": "in_flight_boundary",
+            "mode": "sdp_old_ed25519",
+            "amount": 2500000,
+            "txHash": "9042815fbfecb9a4c8901c4d728556a53c28d749532f7d657305ca9d798446f9",
+            "ledger": 6381494,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 5,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "e8794e9fa8df6daec17a48db1fc5288d3065188ce0c449dc7c1004473e21f583",
+            "ledger": 6381501,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 6,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1000000,
+            "txHash": "954291ee5cf829d172b1a757efaf4de789b303ab75cfae215b90ce639c322a00",
+            "ledger": 6381502,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 7,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 2000000,
+            "txHash": "5133f86bd3a067cb7e5e53d8a786601c1f1a61bbf627efca86457e6a567b74df",
+            "ledger": 6381503,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 8,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "f0e3beb8d9cde219bfc1aa0f56f13cf2067f27ff9f5a145668265a1cb14481e4",
+            "ledger": 6381504,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          },
+          {
+            "payoutId": 9,
+            "phase": "post_cutover",
+            "mode": "sdp_new_ed25519",
+            "amount": 1500000,
+            "txHash": "f6607c33286cb8b5aef1f8435b83d9bbd24102c67dce5ce6fedc70c26d8b3d00",
+            "ledger": 6381507,
+            "feeCharged": 100,
+            "resourceFee": null,
+            "cpuInsn": null
+          }
+        ]
+      }
+    }
+  ]
+}

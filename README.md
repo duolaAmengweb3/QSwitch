@@ -1,134 +1,117 @@
-# QSwitch 1.0 — Autonomous Post-Quantum Emergency Switch for Stellar Protocol 30
+# QSwitch 2.0 — Post-Quantum Fleet Cutover, Incident-Resilient Payouts & Same-Address ZK Recovery on Stellar Protocol 30
 
-> **When Q-Day breaks Ed25519, QSwitch freezes every vault in zero ledgers, flips an entire CAP-85 fleet to post-quantum-only code in one permissionless transaction, and escapes over a 4.86 KB Soroban BN254 Groth16 verifier — storing only 32 bytes instead of a 1,952-byte FIPS-204 ML-DSA-65 public key (`-98.36%` storage footprint).**
+> **One permissionless transaction flips 100 Soroban vaults to post-quantum-only code for `7,628` stroops (`0.0007628 XLM`). Pre-approved USDC payouts keep running with zero manual key rotation and `-22.2%` faster recovery to first payout. Lost-device wallets recover on the exact same `C...` address via a `4.86 KB` BN254 Groth16 verifier and native Protocol 30 WebAuthn (`pay_webauthn`).**
 
-Built for **Stellar Hacks: Full Orbit (Protocol 30 "Bell", December 2026)**. Verified end-to-end on live Stellar Testnet using **real Circle Testnet USDC SAC** (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) acquired live via Horizon SDEX.
+Built for **Stellar Hacks: Full Orbit (Protocol 30 "Bell", December 2026)**. Every benchmark, receipt, and failure mode below is backed by live Stellar Testnet transactions using **Circle Testnet USDC SAC** (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`).
 
----
-
-## 30-Second Summary
-
-| Capability | What QSwitch Does | Live Testnet Evidence |
-| :--- | :--- | :--- |
-| **Zero-Window Q-Day Freeze** | On-chain `QuantumCanary` flips `broken=true` upon a valid Ed25519 challenge signature and pays a USDC bounty; all `v1` vaults check `is_broken(1)` before every Ed25519 spend. | All 3 vaults blocked valid Ed25519 drains (`Error(Contract, #1)`) before cutover even ran. |
-| **-98.36% PQ Key Storage** | Stores `Poseidon2_t3(hi128(sha256(pk)), lo128(sha256(pk)))` (`32 B`) instead of the raw `1,952 B` FIPS-204 `ML-DSA-65` public key (`1,920 B` saved per vault). | Full `ML-DSA-65` spend verified on-chain via `env.crypto().ml_dsa_65_verify()` (`5.72M` CPU). |
-| **1-Tx CAP-85 Fleet Cutover** | `QSwitchFleet` swaps `ExecutableRefs` from `v1` to PQ-only `v2` (Ed25519 spend code physically removed) across every vault in a single permissionless tx. | 1 tx (`1.34M` CPU) upgraded Vaults #1, #2, and #3 simultaneously; classical spends revert `#2`. |
-| **SDF Stage-3 BN254 Groth16 Recovery** | 723-constraint pure Rust `ark-bn254` circuit proves knowledge of a master recovery seed preimage with 2-step `env.ledger().sequence()` commit-reveal (`4`-ledger delay) and `CAP-84 W...` escape sweep. | `4,976 B` (`4.86 KB`) verifier WASM (zero `ark-*` deps), `18 ms` Apple M5 prove, `30.93M` live recovery CPU, `1.00 USDC` swept to `W...` sub-id `888`. |
+- **Demo Video (`≤60s`, 1080p H.264):** [`artifacts/qswitch-2.0-demo-60s.mp4`](./artifacts/qswitch-2.0-demo-60s.mp4)
+- **Judge 1-Command Verification (zero keys, ~2s):** `node scripts/verify_judge.mjs`
+- **Frozen 1.0 Snapshot:** [`v1.0-freeze`](https://github.com/duolaAmengweb3/QSwitch/tree/v1.0-freeze)
+- **Full Acceptance & Trade-off Report:** [`QSWITCH-2.0-ACCEPTANCE.md`](./QSWITCH-2.0-ACCEPTANCE.md)
 
 ---
 
-## Architecture
+## Why Judges Should Care (100-Point Rubric Alignment)
+
+| Rubric Criterion | How QSwitch 2.0 Delivers |
+| :--- | :--- |
+| **Working Product (30%)** | `9` Soroban WASMs + pure Rust `ark-bn254` prover + `266` live QSwitch/Ablation vaults + `34` live upstream Crossmint vaults + `60` live USDC disbursement payouts + `verify_judge.mjs` (11/11 Horizon checks in ~1.5s, zero keys required). |
+| **Innovation (25%)** | Combines Protocol 30 **CAP-85 `ExecutableRefs`** atomic fleet cutover, **CAP-87 `ML-DSA-65`** PQ-only upgrades, **Poseidon2** `32 B` key commitments, a **`4,976 B` BN254 Groth16 verifier** (zero `ark-*` in WASM), and native **`secp256r1` WebAuthn (`pay_webauthn`)** on the same `C...` address. |
+| **Market Fit (25%)** | Targets real treasury & institutional migration pain: (1) keeping payroll/aid disbursements alive during key compromise (benchmarked vs **Stellar SDP v7.2.0**), (2) same-address lost-device recovery (compared vs **Manatee Wallet** & **Nido/Perch**), and (3) large-scale PQ migration (benchmarked vs real upstream **Crossmint PR #141/#160**). |
+| **Code Quality (20%)** | `cargo test --workspace --release` (`6/6` positive + adversarial suites), clean error codes across all contracts, zero external npm dependencies for verification/bridge scripts, zero secrets committed, and blunt disclosure of losses, rent-surge drift, and omitted manual phone testing. |
+
+---
+
+## Architecture & Protocol 30 Primitives
 
 ```text
-  Peacetime (v1)                 Q-Day Trigger                 Emergency Cutover (v2)          Stage-3 Recovery
-  --------------                 -------------                 ----------------------          ----------------
-  Ed25519 spend                  QuantumCanary                 QSwitchFleet (CAP-85)           groth16_verifier
-  + 32B Poseidon2  ──canary──▶   is_drill=true flips  ──1 tx─▶ All 3 ExternalRef vaults  ──▶   4.86 KB WASM
-    PQ commitment                broken=true + pays            upgrade v1 → v2 atomically      723 R1CS · 5 pub inputs
-                                 1.00 USDC bounty              (Ed25519 path removed)          4-ledger commit-reveal
-                                                               • ML-DSA-65 spend → W... 777    • Rotates PQ commitment
-  [Production NUMS canary                                                                      • Sweeps 1.00 USDC → W... 888
-   is_drill=false stays intact]                                                                • Rotated PQ key spends 0.10 USDC
+  Track 3 · Fleet PQ Cutover              Track 1 · Incident Payouts           Track 2 · Same-Address Recovery
+  --------------------------              --------------------------           -------------------------------
+  QSwitchFleet (CAP-85)                   QSwitchDisbursement                  QSwitchRecoverableWallet
+  ├─ QuantumCanary (Ed25519 trigger)      ├─ Pre-approved Merkle manifest      ├─ pay_webauthn (ES256 UP/UV)
+  ├─ 1-tx ExecutableRefs v1 -> v2         ├─ Cutover stops old Ed25519 (#2)    ├─ 2-of-3 guardian approvals (#9)
+  └─ 100 vaults flipped in 1 tx           └─ ML-DSA-65 finishes remaining      ├─ BN254 Groth16 seed proof (#14)
+     (7,628 stroops; #2 blocks old key)      payouts (0 manual ops, 0 delta)   └─ Old device permanently revoked (#3/#13)
 ```
 
-### Contracts & Prover
+| Protocol 30 Feature | Where Used |
+| :--- | :--- |
+| **`CAP-85 ExecutableRefs`** | `contracts/qswitch_fleet` switches every deployed `ExternalRef` vault from `v1` (`25,677 B`) to PQ-only `v2` (`24,404 B`, Ed25519 spend path removed) in one transaction. |
+| **`CAP-87` `ML-DSA-65`** | Native `env.crypto().ml_dsa_65_verify()` in `qswitch_vault_v2`, `qswitch_fleet`, and `qswitch_disbursement` (FIPS-204 post-quantum signing). |
+| **BN254 + Poseidon2 Host** | `env.crypto().bn254()` powers the `4,976 B` (`4.86 KB`) `groth16_verifier` WASM; `soroban-poseidon` matches off-chain `ark-bn254` R1CS constraints byte-for-byte. |
+| **Native `secp256r1` WebAuthn** | `qswitch_recoverable_wallet::pay_webauthn` verifies `authenticatorData` UP (`0x01`) + UV (`0x04`) (`#15`), `webauthn.get` + 43-char base64url challenge (`#16`), and `env.crypto().secp256r1_verify()`. |
+| **`CAP-84 MuxedAddress`** | Vault transfers and Stage-3 recovery sweeps support `W...` multiplexed destination addresses. |
 
-- `crates/qswitch-zk` — Pure Rust `ark-bn254` / `ark-groth16` prover & CLI (`poseidon2_t3` with verbatim constants from `rs-soroban-poseidon v30.0.0`, `Stage3RecoveryCircuit`, FIPS-204 `ml-dsa 0.1.3`, NUMS Ed25519 derivation, `CAP-84 W...` encoder via `stellar-strkey 1.0.0`).
-- `contracts/groth16_verifier` (**`4,976 B`**) — Pure Soroban `env.crypto().bn254()` Groth16 verifier with zero `ark-*` prover dependencies inside WASM.
-- `contracts/quantum_canary` (**`6,393 B`**) — Hosts both the unbreakable production NUMS Ed25519 canary (`is_drill=false`) and clearly labeled 🧪 `DrillCanary` (`is_drill=true`) with escrowed USDC bounty payout.
-- `contracts/qswitch_fleet` (**`21,320 B`**) — Protocol 28/30 `CAP-85 ExecutableRefs` deployer and permissionless 1-tx fleet cutover coordinator.
-- `contracts/qswitch_vault_v1` (**`25,677 B`**) — Peacetime Ed25519 vault with canary freeze guard, fleet-version check, `32 B` PQ commitment storage, and `CAP-84` `MuxedAddress` support.
-- `contracts/qswitch_vault_v2` (**`24,404 B`**) — Storage-identical post-quantum vault where `transfer_classical` unconditionally returns `Err(VaultError::ClassicalDisabled)`.
-- `web/` — Zero-bundler, zero-wallet, zero-CDN static audit ledger reading `web/data/testnet-proof.json` with direct browser `getLatestLedger` RPC probing.
-
----
-
-## Measured Benchmarks (Stellar Testnet Protocol 30)
-
-Verified from [`deployments/testnet-proof.json`](./deployments/testnet-proof.json) (`2026-12-22T08:40:26Z`):
-
-| Metric | Measured Value | Notes |
-| :--- | ---: | :--- |
-| Stored PQ key commitment | **`32 B`** vs **`1,952 B`** | **`1,920 B` saved (`-98.36%`)** — storage footprint reduction, *not* total tx-fee reduction. |
-| `groth16_verifier.wasm` | **`4,976 B`** (`4.86 KB`) | Target `<30 KB`; zero `ark-*` crates linked into WASM. |
-| `quantum_canary.wasm` | **`6,393 B`** | Optimized `wasm32v1-none`. |
-| `qswitch_fleet.wasm` | **`21,320 B`** | Optimized `wasm32v1-none`. |
-| `qswitch_vault_v1.wasm` | **`25,677 B`** | Optimized `wasm32v1-none`. |
-| `qswitch_vault_v2.wasm` | **`24,404 B`** | Optimized `wasm32v1-none`. |
-| Groth16 circuit / Apple M5 timing | **`723` R1CS**, `5` pub inputs | `setup = 24 ms`, `prove = 18 ms` (6/6 Poseidon2 vectors byte-identical to host). |
-| Step 1: Peacetime Ed25519 USDC tx | `2,953,534` CPU / `15,120` stroops fee | Ledger `6381017`, `2,680,594 B` mem, `1,032 B` write. |
-| Step 2: DrillCanary trip + bounty | `1,531,275` CPU / `58,240` stroops fee | Ledger `6381018`, `1,263,046 B` mem, `812 B` write. |
-| Step 4: 1-tx CAP-85 fleet cutover | `1,342,054` CPU / `10,714` stroops fee | Ledger `6381020`, switches **all 3 vaults** in 1 tx. |
-| Step 4: `ML-DSA-65` transfer to `W...` | `5,715,062` CPU / `26,850` stroops fee | Ledger `6381022`; host const CPU `2.54M` vs Passkey `3.00M` (`55×` payload is the real cost). |
-| Step 5: Groth16 recovery + `W...` sweep | `30,933,909` CPU / `183,364` stroops fee | Ledger `6381030`, `2,882,646 B` mem, `1,280 B` write. |
-| Step 5: Rotated `ML-DSA-65` spend | `5,650,436` CPU / `27,353` stroops fee | Ledger `6381032`, proves immediate post-recovery liveness. |
+### Contracts & Packages
+- `contracts/qswitch_fleet` (`21,320 B`) — CAP-85 fleet deployer and permissionless 1-tx cutover coordinator.
+- `contracts/quantum_canary` (`6,393 B`) — Hosts production NUMS Ed25519 canary (`is_drill=false`, intact) and labeled drill canary (`is_drill=true`).
+- `contracts/groth16_verifier` (`4,976 B`) — Pure Soroban BN254 Groth16 verifier (zero `ark-*` crates linked into WASM).
+- `contracts/qswitch_vault_v1` (`25,677 B`) & `qswitch_vault_v2` (`24,404 B`) — Peacetime Ed25519 vault and PQ-only `v2` vault (`transfer_classical` reverts `#2`).
+- `contracts/qswitch_disbursement` (`24,913 B`) — Merkle-committed payout manifest with incident cutover and pause/resume.
+- `contracts/qswitch_recoverable_wallet` (`30,111 B`) — Same-address `C...` wallet with `pay_device`, `pay_challenge`, `pay_webauthn`, 2-of-3 guardians, and Groth16 recovery.
+- `contracts/fingerprint_vault_v1` (`3,750 B`) & `v2` (`3,917 B`) — **Ablation control only** (same 32B `SHA-256(pk)` fingerprint technique as Crossmint PR `#160`, stripped of multisig/plugin/policy overhead to isolate CAP-85 fleet cutover vs per-instance upgrade; **not** a second independent competitor).
+- `crates/qswitch-zk` — Pure Rust `ark-bn254` / `ark-groth16` prover, Poseidon2 constants, FIPS-204 `ml-dsa` tooling, and `track1_stress_10k` local harness.
+- `web-recovery/index.html` + `scripts/track2_device_server.mjs` — Zero-CDN bilingual WebAuthn console and local Testnet bridge (kept for reproducible testing).
 
 ---
 
-## Live Stellar Testnet Proof (`2026-12-22`)
+## Verified Stellar Testnet Receipts (Live Protocol 30)
 
-- **Circle Testnet USDC SAC:** [`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`](https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA) (acquired `32.2306 USDC` live via SDEX `15 XLM` swap tx [`43af95dd…`](https://stellar.expert/explorer/testnet/tx/43af95dd818ff4dd1ed11571fe7f8fe0da1d60d81f05c5c508d309fe9bf2a7fd)).
-- **Production NUMS `QuantumCanary` (`is_drill=false`, intact `broken=false`):** [`CB4UTGHBGNIQ4ZWF63SOWD2N2F54HBCCAQHM4BLY37523AARLTK7E5BP`](https://stellar.expert/explorer/testnet/contract/CB4UTGHBGNIQ4ZWF63SOWD2N2F54HBCCAQHM4BLY37523AARLTK7E5BP) (`pk_hex`: `3da4d73d2c147eee5472ce5fed1063d5e88b7b26750c877ab39c4437a9684a8f`, preimage: `QSWITCH-NUMS-ED25519-V1:0`).
-- **🧪 `DrillCanary` (`is_drill=true`, tripped `broken=true`):** [`CDTVR2LXPP37Q7H72PARWTZ7F5LPTZLHKC2BKDJDX4OLFWX32XNIT3OX`](https://stellar.expert/explorer/testnet/contract/CDTVR2LXPP37Q7H72PARWTZ7F5LPTZLHKC2BKDJDX4OLFWX32XNIT3OX)
-- **`groth16_verifier`:** [`CANVQWX7AWFJXOVVMS2MIKSDAZWAPSAKHCEBQLRGG3WCEGGG2QPEYRON`](https://stellar.expert/explorer/testnet/contract/CANVQWX7AWFJXOVVMS2MIKSDAZWAPSAKHCEBQLRGG3WCEGGG2QPEYRON)
-- **`QSwitchFleet` (CAP-85):** [`CDRFDJXP6QZB4BKZX7RQFQRYEHEQH5F36VZIZIRHGU2YFFAZIXP6XKO4`](https://stellar.expert/explorer/testnet/contract/CDRFDJXP6QZB4BKZX7RQFQRYEHEQH5F36VZIZIRHGU2YFFAZIXP6XKO4) (`v1`: `3442b308…a7dc` → `v2`: `5d767fb0…99ac`)
-- **Vault #1 (`v1 → v2`):** [`CDSDEQW3PJEPWX5HTZEZFJADFVZ776XSXLYMVLFP2YXIEMLCQWYDU557`](https://stellar.expert/explorer/testnet/contract/CDSDEQW3PJEPWX5HTZEZFJADFVZ776XSXLYMVLFP2YXIEMLCQWYDU557)
-- **Vault #2 (`v1 → v2`, final `0.90 USDC`):** [`CAK75A2KNVKI3YOPZFVOQZKMAKLZAEDJBUP43LIISWIH43PN5542QOKT`](https://stellar.expert/explorer/testnet/contract/CAK75A2KNVKI3YOPZFVOQZKMAKLZAEDJBUP43LIISWIH43PN5542QOKT)
-- **Vault #3 (`v1 → v2`, final `3.50 USDC`):** [`CBEQE6CJNXMQQGK7BNMIVRRI63BCJY7CUOZOPJIN4VXYF6QWSL74P3NP`](https://stellar.expert/explorer/testnet/contract/CBEQE6CJNXMQQGK7BNMIVRRI63BCJY7CUOZOPJIN4VXYF6QWSL74P3NP)
+| Track | Artifact / Contract | Representative `stellar.expert` Transaction |
+| :--- | :--- | :--- |
+| **Track 1 (Ed25519 payout #0)** | `CAFS6VX26ZQIG7HOO4NDKW3CY7B7MKASJBXZJLWLQ24TIMZR62C4OA5D` | [`347c3048…d589`](https://stellar.expert/explorer/testnet/tx/347c304891c7093e179e7550e68a7eb345b71de8acab14e053f9dcebd461d589) (`190,798` stroops) |
+| **Track 1 (ML-DSA-65 payout #5)** | `CAFS6VX26ZQIG7HOO4NDKW3CY7B7MKASJBXZJLWLQ24TIMZR62C4OA5D` | [`33de5a85…9e4c`](https://stellar.expert/explorer/testnet/tx/33de5a859fdbb0143c75a63204b599f592539422bdbbf491566c2790d6c09e4c) (`203,323` stroops) |
+| **Track 2 (Auto R1 finalize)** | `CCRPWFJPS5DFQS2MNJ3WHEVQYDT4NA5F6OSTV7HAT3V3GRDUFPS4YFEB` | [`ec53f293…91ff`](https://stellar.expert/explorer/testnet/tx/ec53f2932acd3c0cf70a585641329f2f733f9a443ebd6e2ca1ab760b41bb91ff) (USDC `1.00 → 0.75 → 0.60`) |
+| **Track 2 (`pay_webauthn` A → B)**\* | `CDFLEC3XPEO7TK6FQMUZET3GSZE7K5D6HU42LWOCAXUHHQ3BT4PV55O5` | [`c0071d79…a854`](https://stellar.expert/explorer/testnet/tx/c0071d79c6b31b692aed1ea0e739fae930008d73aceca90d905c1c1fa634a854) · [`0fd6d3f3…cc9d`](https://stellar.expert/explorer/testnet/tx/0fd6d3f344eba4ce4a4ca06906cc43aedfdc897de6901803352b61168c0ecc9d) · [`caa01542…1c5f`](https://stellar.expert/explorer/testnet/tx/caa0154256a33a04a0a36c701f0c0194d63e051d83282b8a572fadaeef541c5f) |
+| **Track 3 (100-Vault CAP-85 cutover)** | `CDJF6FIKB42DE7JA4RQTT4JLC2HQ7OST4XJZG3KTNXDIVPXVBIMM6JOA` | [`7da6216e…bae0`](https://stellar.expert/explorer/testnet/tx/7da6216e40658a40feadb3d950829871b039c6bd59aa140693b39b6196bfbae0) (**`7,628` stroops** for 100 vaults) |
+| **Track 3 (Fault-injection v1 #1/#2)** | `CD76NZWC…ZORL` · `CBGYPG7T…2F6L` | [`23fb8b50…a094`](https://stellar.expert/explorer/testnet/tx/23fb8b5008ed533f19534c09eff8591945a7566d02a2fc1322bc215b3f89a094) · [`a478a80a…32ff`](https://stellar.expert/explorer/testnet/tx/a478a80aa36942b98c010b03047c851d00223ffa2b436752797f781429c532ff) |
 
-| Step | Action | Status | TX Hash |
-| :--- | :--- | :--- | :--- |
-| 1 | Peacetime Ed25519 `0.25 USDC` transfer | `PASS` | [`14d46a0fcadda032…c0f5`](https://stellar.expert/explorer/testnet/tx/14d46a0fcadda032be3f14437f0010bab9da0453bd7dd47de1cadfb58721c0f5) |
-| 2 | 🧪 `DrillCanary` trip + `1.00 USDC` bounty | `PASS` | [`4a37d4b302f4e13a…ea7f`](https://stellar.expert/explorer/testnet/tx/4a37d4b302f4e13ac34d9562d3192e0c480029d09cd18ebc09380b4c7279ea7f) |
-| 3 | Pre-cutover Ed25519 drain on Vaults #1–#3 | `BLOCKED` | All 3 reverted `Error(Contract, #1)` `CurveBroken` |
-| 4 | 1-tx CAP-85 fleet cutover `v1 → v2` | `PASS` | [`1d95f5f2e71b1de2…34f0`](https://stellar.expert/explorer/testnet/tx/1d95f5f2e71b1de29344ea980a84f05e81ab236d1cedff44ea3521ce91c534f0) |
-| 4b | `ML-DSA-65` `0.50 USDC` → `W…` (`sub-id 777`) | `PASS` | [`f1cb055793b8211b…421c`](https://stellar.expert/explorer/testnet/tx/f1cb055793b8211b8fba4a4dc1aa7fd52bfa6b57bd8e1f877aac8e85efb7421c) |
-| 5a | Recovery commit (ledger `6381024`, delay `4`) | `PASS` | [`e5211ecda6c211fe…5097`](https://stellar.expert/explorer/testnet/tx/e5211ecda6c211fe53d1566d371435c1d26043a0d0923d3b64967f5c17735097) |
-| 5b | Groth16 recovery + `1.00 USDC` → `W…` (`sub-id 888`) | `PASS` | [`3b7984ee0ee2451c…11a3`](https://stellar.expert/explorer/testnet/tx/3b7984ee0ee2451c62aea8e552f8fe12e19c078ffaabd48df816d482cd1011a3) |
-| 5c | Immediate rotated `ML-DSA-65` `0.10 USDC` spend | `PASS` | [`fb7952b4ffd99091…b304`](https://stellar.expert/explorer/testnet/tx/fb7952b4ffd9909137d3e43fb69a90544edd929d428e06b8cdbd20685135b304) |
-| 6 | **10 / 10 Adversarial Checks** | `BLOCKED` | `#1` (×3), `#2`, `#7` (4-ledger early reveal), `#6` (front-run & replay), `#5` (mutated G1 proof), `Error(Crypto, InvalidInput)` (flipped ML-DSA-65 sig), `#4` (wrong PK) |
-
-Balance reconciliation: Vault #2 started `2.00` − `1.00` (ZK sweep to `W… 888`) − `0.10` (rotated PQ spend) = **`0.90 USDC`**. Vault #3 started `2.00` + `0.50` (`ML-DSA-65` to `W… 777`) + `1.00` (ZK sweep to `W… 888`) = **`3.50 USDC`**.
+\*Synthetic P-256 WebAuthn assertion test on live Testnet (not physical dual-phone interaction).
 
 ---
 
-## How to Run (Zero Secrets, Single Command)
+## Honest Benchmarks & Trade-offs
 
-### Prerequisites
-- Rust toolchain with `wasm32v1-none` target
-- `stellar-cli` `30.1.0+` (Protocol 30)
-- Node.js `22+` / `24+` (zero `npm install` dependencies required)
+### Track 1 — Incident-Resilient Payouts (`QSwitchDisbursement` vs Stellar SDP v7.2.0)
+- **Live Testnet (`3` rounds, `10` Circle USDC payouts = `1.55 USDC` / arm / round):**
+  - QSwitch **won** time-to-first-recovery (`24,643 ms` vs `31,667 ms`, **`-22.2%`**) and manual operator steps (**`0` vs `5`**), with `18/18` attacks rejected (`#2`, `#3`, `#6`, `#11`, `#12`) and `0` unexplained balance delta.
+  - **SDP v7.2.0 won** total batch completion (`100,412 ms` vs `169,227 ms`) and classic op fees (`1,800` vs `2,052,826` stroops).
+- **Local 10,000-tx bilateral harness (`3` rounds, NOT live Testnet):**
+  - QSwitch **won** TTFR (`105.67 µs` vs `182.0 µs`, **`-41.9%`**), manual ops (`0` vs `5`), and reconcile scans (`0` vs `5,000`).
+  - **SDP won** local CPU total (`263.97 ms` vs `669.72 ms`) because ML-DSA-65 + 14-level Merkle verification is ~2.5× heavier per tx than rotated Ed25519.
 
-### One-Command Full Reproduction (Fresh Clone)
+### Track 3 — Large-Scale PQ Upgrade Cost (`1 / 10 / 100` Live Vaults)
+- **Upstream Crossmint baseline provenance:** `Crossmint/stellar-smart-account` PR `#141` (`3912aa5`, 2026-12-04) added ML-DSA-65/87 in `v3.0.0` (`e97fdf7`, raw key storage); PR `#160` (`407b7b0419dc`, 2026-12-21, v4) switched to 32B `SHA-256(pk)` fingerprint + pass-pubkey-per-proof. Per upstream `contracts/smart-account/README.md:622`, `v2.0.0 → v4` migrates via `upgrade(v4) → migrate(MigrationData::V2ToV3)` (sets version directly to `4`). Executed `34` live Crossmint vaults (`N=1×3`, `N=10×3`, plus `1` smoke vault); `N=100` Crossmint skipped (`--skip-cm-100`).
+- **Live Testnet `>7 GB` storage-rent surge:** During measurement, `live_soroban_state_size_window` crossed `7,000,000,000 B` (`7.009 → 7.107 GB`), spiking persistent-rent fees every 64 ledgers.
+  - **Same-window `N=10` (3-round mean, apples-to-apples):** vs Crossmint pure migration **`-99.76%`** (`1,783,584` vs `734,748,366` stroops, **pass 80%**) and deploy+migration **`-80.29%`** (`354,644,341` vs `1,799,685,203` stroops, **pass 80%**). vs slim `FingerprintVault` ablation: Fingerprint **won** both migration (`41,080` vs `1,783,584`) and deploy (`15.78M` vs `31.27M`/vault).
+  - **`N=100` live (`CDJF6FIK...`):** Single CAP-85 `cutover_to_pq` tx cost **`7,628` stroops** (`-98.14%` vs `FingerprintVault`'s `410,800` stroops across `100` txs and `100` manual ops). Including the surged one-time `canaryTripFee` (`2,823,561s`), total migration was `2,831,189s` (`-99.96%` vs `10× cm10` Crossmint, **pass 80%**; **`-589.19%` vs `FingerprintVault`**, break-even **`N* = 690`** under surge vs `~12–14` pre-surge `<7 GB` rent). `N=100` deploy+migration vs `10× cm10` Crossmint was **`-72.65%`** (**below 80%**, reflecting rent drift + fixed setup).
+  - **Fault injection:** 2 unprepared standalone `v1` vaults returned `Error(Contract, #1)` (`CanaryNotBroken`) and remained spendable via Ed25519; already-cutover `qs100` returned `Error(Contract, #2)` (`AlreadyCutover`) with zero double billing.
+  - **Byte shrink parity:** `-98.36%` stored key-byte compression (`1,952 B → 32 B`) is **parity with Crossmint PR `#160`** and is never counted as a fee reduction or competitive lead.
+
+### Track 2 — Scope Boundaries
+- Automated 3-round Testnet self-test (`developer_self_test: true`) and live Testnet synthetic P-256 `pay_webauthn` verification both pass on-chain (`1.00 → 0.75 → 0.60 USDC`, `#9`, `#14`, `#3`, `#13`).
+- **Physical dual-device airplane-mode video and independent human blind trials were omitted by owner decision (`OMITTED_BY_OWNER / 未测试`, 2026-12-23)** and are not claimed as passed.
+
+---
+
+## Judge Quickstart (1 Command, Zero Secrets)
 
 ```bash
-npm run verify:testnet && cargo test --workspace --release && npm run build:web
+# Verify 11 live Stellar Testnet transactions on Horizon (~1.5s, no keys required)
+node scripts/verify_judge.mjs
+
+# Same + run full Rust unit & WASM integration suite (6/6 suites)
+node scripts/verify_judge.mjs --with-tests
 ```
 
-What this single command does automatically:
-1. Builds `target/release/qswitch-zk` and all 5 optimized Soroban WASMs if missing.
-2. Generates a throwaway Testnet identity, funds it via Friendbot, swaps `15 XLM → real Circle Testnet USDC` via Horizon SDEX, executes all 6 live steps + 10 strict adversarial checks (`requireRevert`), reconciles Vault #2 (`0.90 USDC`) and Vault #3 (`3.50 USDC`), removes the temporary identity (`stellar keys rm --force`), and writes `deployments/testnet-proof.json` + `web/data/testnet-proof.json`.
-3. Runs the workspace Rust unit tests (Poseidon2 host parity + 723-constraint Groth16 prover) and full WASM end-to-end positive/adversarial test suite.
-4. Verifies static assets for the zero-wallet audit console.
-
-> **Proxy note:** If running behind a local `HTTPS_PROXY`, `scripts/rpc_proxy.mjs` automatically creates an ephemeral localhost forwarder for `stellar-cli` and `NODE_USE_ENV_PROXY=1` is already set in `package.json`. With direct internet access, it connects directly to `https://soroban-testnet.stellar.org`.
-
-### View the Zero-Wallet Read-Only Audit Console
-
-```bash
-npm run build:web && python3 -m http.server 4173 --bind 127.0.0.1 --directory web
-```
-
-Open `http://127.0.0.1:4173` — no wallet extension required. Use **Stream Audit Replay** to step through the transcript and **Probe Live RPC** to query `getLatestLedger` directly from Testnet.
+*(Behind an HTTPS proxy, prefix with `NODE_USE_ENV_PROXY=1`. Reproduce full benchmarks via `scripts/bench_track1_testnet.mjs`, `cargo run --release -p qswitch-zk --bin track1_stress_10k`, `scripts/bench_track2_dev_selftest.mjs`, and `scripts/build_crossmint_baselines.sh && node scripts/bench_track3_scale.mjs --skip-cm-100`.)*
 
 ---
 
 ## Limitations
 
-- **Testnet only & unaudited:** Contracts and circuits are hackathon prototypes deployed on Stellar Testnet only. They have not received an independent security audit and must not hold production funds.
-- **Single-contributor demo Groth16 SRS:** `qswitch-zk setup-zk` runs a deterministic local setup for reproducible judging rather than a multi-party trusted setup ceremony.
-- **NUMS canary vs 🧪 `DrillCanary`:** The production Nothing-Up-My-Sleeve canary (`is_drill=false`) remains uncracked (`broken=false`). The live Q-Day flip and bounty payout exercise a separate, explicitly labeled `DrillCanary` (`is_drill=true`).
-- **CAP-87 Stage-1 scope:** Post-quantum `ML-DSA-65` authorization applies to Soroban custom accounts/contracts. Classic `G...` transaction envelopes remain Ed25519 until SDF Stage 2 (Q1 2027).
-- **CAP-88 timestamps in Soroban:** Millisecond timestamps live in the ledger header only; inside Soroban, `env.ledger().timestamp()` stays whole-second `u64`, so commit-reveal timing enforces `env.ledger().sequence()`.
-- **Storage footprint vs total tx fee:** The `-98.36%` metric compares stored PQ public key commitment bytes (`32 B`) against raw `ML-DSA-65` public keys (`1,952 B`), not overall transaction fee reduction.
-- **Version scope:** This frozen `v1.0-freeze` snapshot covers the core QSwitch 1.0 protocol only (`QSWITCH-DESIGN.md`). No private keys or deployment secrets are stored in this repository.
+- Testnet-only, unaudited hackathon prototype. Do not use with production funds.
+- `qswitch-zk setup-zk` uses a deterministic single-contributor Groth16 SRS for reproducibility (not an MPC ceremony).
+- Production NUMS canary (`is_drill=false`) remains intact (`broken=false`); live Q-Day triggers exercise a separate labeled drill canary (`is_drill=true`).
+- `1,000,000`-account cost figures in `artifacts/track3-scale-results.json` are linear model extrapolations only, not live measurements.
+- Track 2 physical dual-phone interaction and external human testing are `OMITTED_BY_OWNER / 未测试`.

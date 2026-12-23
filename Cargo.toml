@@ -7,6 +7,10 @@ members = [
     "contracts/qswitch_fleet",
     "contracts/qswitch_vault_v1",
     "contracts/qswitch_vault_v2",
+    "contracts/qswitch_disbursement",
+    "contracts/fingerprint_vault_v1",
+    "contracts/fingerprint_vault_v2",
+    "contracts/qswitch_recoverable_wallet",
 ]
 
 [workspace.package]
